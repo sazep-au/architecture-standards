@@ -12,7 +12,7 @@ Eight bots per product. Each has its own workspace, memory and brief.
 
 | Bot name | Display name | Job in one line | Role file |
 |---|---|---|---|
-| `<product>` | `<Product> Software Engineer` | Builds `development` issues as pull requests, one per issue. | [roles/software-engineer.md](roles/software-engineer.md) |
+| `<product>-software-engineer` | `<Product> Software Engineer` | Builds `development` issues as pull requests, one per issue. | [roles/software-engineer.md](roles/software-engineer.md) |
 | `<product>-business-analyst` | `<Product> Business Analyst` | Owns requirements. Reviews designs. Answers developer questions. | [roles/business-analyst.md](roles/business-analyst.md) |
 | `<product>-backlog-groomer` | `<Product> Backlog Groomer` | Breaks signed-off features into small issues. | [roles/backlog-groomer.md](roles/backlog-groomer.md) |
 | `<product>-scrum-master` | `<Product> Scrum Master` | Plans sprints, keeps the board true, hands issues to the builders. | [roles/scrum-master.md](roles/scrum-master.md) |
@@ -20,6 +20,8 @@ Eight bots per product. Each has its own workspace, memory and brief.
 | `<product>-ui-ux-designer` | `<Product> UI/UX Designer` | Designs the screens and opens design pull requests. | [roles/ui-ux-designer.md](roles/ui-ux-designer.md) |
 | `<product>-code-reviewer` | `<Product> Code Reviewer` | Reviews pull requests against the architecture standards. | [roles/code-reviewer.md](roles/code-reviewer.md) |
 | `<product>-qa-engineer` | `<Product> QA Engineer` | Owns the test plan and tests. Gives the PASS or BLOCKED verdict. | [roles/qa-engineer.md](roles/qa-engineer.md) |
+
+Name every bot `<product>-<role>`, as in the table. The bot id cannot be changed later. Renaming a bot changes only the name it shows, not its id, its workspace or its memory. (Chimbuk's engineer has the older id `chimbuk` for this reason.)
 
 People: the **product owner (PO)** decides requirements and open questions. The **owner** (`<owner>`) approves sprints and bot-to-bot requests, and merges every pull request. They can be the same person.
 
@@ -60,7 +62,7 @@ Steps marked **you** need a person. A bot cannot do them.
 5. **you** Make a GitHub token for the bots' `gh` with scopes `repo`, `read:org` and `project`. Do not put it in any repo.
 6. **you** Create the six bots. In the dashboard: **Bots → + → New Bot**. Or in a terminal:
    ```bash
-   kirocrew agent create --name <product> --display-name "<Product> Software Engineer"
+   kirocrew agent create --name <product>-software-engineer --display-name "<Product> Software Engineer"
    kirocrew agent create --name <product>-business-analyst --display-name "<Product> Business Analyst"
    kirocrew agent create --name <product>-backlog-groomer --display-name "<Product> Backlog Groomer"
    kirocrew agent create --name <product>-scrum-master --display-name "<Product> Scrum Master"
