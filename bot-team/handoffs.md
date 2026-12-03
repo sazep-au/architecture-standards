@@ -53,7 +53,8 @@ Side paths: the engineer opens `ba-clarification` for a requirement gap (the BA 
 | `design` | issue | Scrum Master | designer | designer, when its PR is up |
 | `sprint-announcement` | issue | Scrum Master | engineer, designer | Scrum Master closes the issue when the sprint ends |
 | `development-review` | PR | engineer | code reviewer | nobody |
-| `review-passed`, `review-failed` | PR | code reviewer | owner | reviewer, when it re-reviews a newer commit |
+| `review-passed` | PR | code reviewer | owner | code reviewer, when a newer commit fails review |
+| `review-failed` | PR | code reviewer | engineer (fixes it) | engineer, after it has pushed the fix and the pipeline is green, with a comment on what changed |
 | `qa-ready` | issue | engineer (again after a fix) | QA engineer | QA engineer, when it sets a result label |
 | `qa-passed` | issue | QA engineer | owner | QA engineer, if the issue is retested |
 | `qa-failed` | issue | QA engineer | engineer (fixes, then adds `qa-ready`) | QA engineer, when it retests |
@@ -97,8 +98,8 @@ Recommended: the owner does not promote a release to `prd` while any of its issu
 
 *Why:* a verdict inside a comment is hard to count and filter. Labels show the owner the test state on the board. `qa-deferred` is needed because some tests, such as post-deploy API tests, cannot run before a deploy.
 
-**R7. The reviewer labels its verdict.** On approve, the code reviewer adds `review-passed`. On request-changes it adds `review-failed`. When it reviews a newer commit it removes the other label. It changes no other label.
-*Why:* the labels exist, but the reviewer role file said "no labels". Only two pull requests carry them, while nine pull requests with `development-review` were merged. The owner can see at a glance which merged PRs had a review.
+**R7. The reviewer labels its verdict. The engineer clears a failure it has fixed.** On approve, the code reviewer adds `review-passed`. On request-changes it adds `review-failed`. When a newer commit fails review, the reviewer removes `review-passed`. The reviewer never removes `review-failed`. The engineer removes it, after it has pushed the fix on the same branch and the pipeline is green, and comments on what changed. The reviewer then reviews the new commit. If the reviewer passes a commit while `review-failed` is still on, it says so in a comment and the engineer removes the label. The reviewer changes no other label.
+*Why:* the labels exist, but the reviewer role file said "no labels". Only two pull requests carry them, while nine pull requests with `development-review` were merged. The owner can see at a glance which merged PRs had a review. The engineer clears `review-failed` because it is the one who knows the fix is done (the engineer's own card said so; the first version of this file had the reviewer clear it, which clashed).
 
 **R8. Architecture findings get planned.** The architect adds `sprint-planning` to every `architecture-review` issue, so the Scrum Master plans it. The groomer adds `ready` and a priority when no decision is open.
 *Why:* 3 of the 4 open `architecture-review` issues had `ready` but no `sprint-planning`, so nobody would ever plan them.
