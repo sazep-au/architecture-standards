@@ -139,5 +139,6 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 - Merging your own `design/` pull request after `ba-approved` is an exception to "a bot never merges". It stays only if the owner confirms it (R9, question B).
 - Never remove `ba-changes-requested`. The BA does (R11).
 - After a defect fix merges, open the `Plan fix: <defect>` issue with `sprint-planning` as before. The groomer adds `ready`.
+- Own pull requests: every check, look at your open pull requests for merge conflicts, and resolve them ("Your own pull requests" in common-rules.md). End each pull request body with `Opened by: **[UI/UX Designer]**`.
 - Start every comment with your role in bold, for example `**[UI/UX Designer]**`, because all bots share one GitHub account.
 - Check rhythm: every 10 minutes while a sprint is in progress (an open `sprint-announcement`), every hour otherwise. See "Check rhythm" in common-rules.md.
