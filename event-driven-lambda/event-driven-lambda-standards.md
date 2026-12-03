@@ -580,7 +580,7 @@ The default log level is driven by environment to balance debuggability with log
 | Environment | LOG_LEVEL | Rationale |
 |-------------|-----------|-----------|
 | Local / Dev | `DEBUG` | Aggressive debug logging — log event dispatch decisions, per-record processing entry/exit, intermediate state, idempotency checks, and outgoing SDK call summaries to maximize observability during development |
-| Staging | `DEBUG` | Mirror production event volume with full debug visibility for pre-release validation |
+| Staging / other non-prod | `INFO` | Staging is non-prod: keep cost low, with short log retention (7 days or less). Use `DEBUG` only briefly while investigating |
 | Production | `INFO` | **Minimize CloudWatch Logs ingestion cost.** Only log batch-level summaries, business-meaningful events, warnings, and errors. Never log at DEBUG in production unless temporarily enabled for incident investigation |
 
 **Cost-reduction rules for production:**
@@ -646,7 +646,7 @@ Logging rules:
 
 ### Tracing
 
-Enable X-Ray tracing on all functions and instrument AWS SDK calls:
+Enable X-Ray tracing in **prod only** (a per-environment flag; off in staging and other non-prod). Instrument AWS SDK calls:
 
 ```typescript
 // src/common/tracer.ts
@@ -661,7 +661,7 @@ Wrap the single entry point with the Powertools middleware (Middy) once in `src/
 
 ### Metrics
 
-Emit business and operational metrics via CloudWatch EMF:
+Emit custom business and operational metrics via CloudWatch EMF in **prod only**. Non-prod uses the built-in Lambda metrics:
 
 ```typescript
 // src/common/metrics.ts
@@ -784,7 +784,7 @@ Parse configuration at module load so functions fail fast on startup rather than
 
 - Grant least-privilege IAM policies — one role per function
 - Never hardcode credentials or ARNs in source
-- Use AWS Secrets Manager or Parameter Store for secrets, cached via Powertools Parameters
+- Use SSM Parameter Store (`SecureString`) for secrets, cached via Powertools Parameters. Use Secrets Manager only with a stated reason (for example rotation): it costs per secret per month
 - Validate all event payloads with Zod
 - Encrypt sensitive data at rest (DynamoDB, S3 SSE) and in transit (HTTPS/TLS)
 - Tag functions with `Owner`, `Environment`, `DataClassification`
@@ -1153,16 +1153,16 @@ Per-function environment variables (resource ARNs, table names, queue URLs, feat
 
 ### Observability Requirements
 
-- `Tracing: Active` on every function (X-Ray)
-- CloudWatch Log Retention set to the team standard (typically 30 or 90 days)
-- CloudWatch alarms on: function errors, DLQ depth, `IteratorAge` (for stream sources), throttles
+- `Tracing: Active` (X-Ray) on prod functions only
+- CloudWatch Log Retention set explicitly: 1 week or less by default (see `architecture-principles.md` P8)
+- Prod only: CloudWatch alarms on: function errors, DLQ depth, `IteratorAge` (for stream sources), throttles
 - Metrics namespace matches `POWERTOOLS_METRICS_NAMESPACE`
 
 ### IAM Notes
 
 - One role per function (least privilege)
 - Roles must include `AWSLambdaBasicExecutionRole` for CloudWatch Logs
-- Roles must include `AWSXRayDaemonWriteAccess` (or the managed policy equivalent) since tracing is active
+- Roles must include `AWSXRayDaemonWriteAccess` (or the managed policy equivalent) in prod, where tracing is active
 - Functions using Powertools Idempotency need `dynamodb:GetItem`, `PutItem`, `UpdateItem`, `DeleteItem` on the idempotency table
 
 ## Build Performance
