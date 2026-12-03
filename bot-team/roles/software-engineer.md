@@ -1,6 +1,6 @@
 # Role card: <product> Software Engineer
 
-Bot name `<product>`. Read [../common-rules.md](../common-rules.md) and [../handoffs.md](../handoffs.md) first. CONFIRM marks something the bot could not prove. If this file and `handoffs.md` disagree, `handoffs.md` wins.
+Bot name `<product>-software-engineer`. Name the engineer this way on a new product, so every bot name starts with the product name and ends with its role. Read [../common-rules.md](../common-rules.md) and [../handoffs.md](../handoffs.md) first. CONFIRM marks something the bot could not prove. If this file and `handoffs.md` disagree, `handoffs.md` wins.
 
 ## 1. Goal
 
