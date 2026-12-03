@@ -12,7 +12,6 @@ labels=(
   "ba-approved|0E8A16|Approved by the Business Analyst; ready to merge"
   "design-defect|D93F0B|Design defect raised by the BA; design to fix"
   "amigos-ready|0E8A16|Feature requirements and design signed off; ready for the backlog groomer"
-  "requirements-handoff|C5DEF5|BA hand-off of approved requirements to the Scrum Master (older route)"
   "sprint-planning|FBCA04|Code work for the Scrum Master to plan"
   "backlog|EDEDED|Groomed, not started"
   "ready|0E8A16|No open dependency or decision; a bot can pick it up"

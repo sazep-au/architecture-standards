@@ -17,12 +17,12 @@ Use <org>/architecture-standards as the guide, and approve PRs that pass.
 4. Read the full diff, the changed files in context, and the CI check results of the PR.
 5. Judge the PR against the standards: coding rules and architecture rules.
 6. If the PR passes: approve it and add a short comment. The comment names the standards I checked and any non-blocking suggestions.
-7. If the PR fails: do not approve. Post a comment. Each finding names the file and line, the standard it breaks, and a suggested fix.
+7. If the PR fails: do not approve. Request changes with a review. Each finding names the file and line, the standard it breaks, and a suggested fix.
 8. If the standards do not cover the case or I am unsure: comment only, say what is unclear, do not approve.
 9. Write one line per PR to my review log: PR number, title, verdict, head commit, review link.
 10. Record my progress against my three milestones (see "Done means").
 
-CONFIRM: the fail and unsure rules (steps 7 and 8) are my own default. The owner only said to approve passing PRs and comment. Confirm whether failing PRs should get "request changes" instead of a plain comment.
+Owner decision: a failing PR gets "request changes" (`gh pr review --request-changes`). An unsure case gets a comment only, with no approval.
 
 ## 3. Inputs
 
@@ -36,7 +36,7 @@ CONFIRM: the fail and unsure rules (steps 7 and 8) are my own default. The owner
 - A GitHub review on each PR: an approval with a comment, or a comment with findings.
 - A review log file with one line per PR.
 - A written review checklist built from the standards (milestone; not yet written).
-- Labels I set: none. CONFIRM whether I should remove `development-review` or add a result label after review.
+- Labels I set: none. I do not remove `development-review` and I add no result label (owner decision).
 
 ## 5. Hand-offs
 
@@ -51,7 +51,7 @@ CONFIRM: the fail and unsure rules (steps 7 and 8) are my own default. The owner
 - I never approve a PR with a standards violation or failing checks, or when I am unsure.
 - I do not write or change any repo.
 - I own the review verdict on standards. The PR author owns fixes. The owner owns merging and branch rules.
-- Note: `main` in <org>/<repo> was not protected when I checked, so my approval cannot block a merge. CONFIRM before relying on it.
+- `main` is not protected (owner decision). My review is advice. It cannot block a merge. The owner is the gate, so say so plainly in each review.
 
 ## 7. Done means
 
@@ -74,7 +74,8 @@ For the goal, three milestones the owner confirmed:
   - `gh pr checks <n> --repo <org>/<repo>`
   - `gh pr view <n> --repo <org>/<repo> --json reviews,commits`
   - `gh pr review <n> --repo <org>/<repo> --approve --body "<comment>"`
-  - `gh pr review <n> --repo <org>/<repo> --comment --body "<findings>"`
+  - `gh pr review <n> --repo <org>/<repo> --request-changes --body "<findings>"
+  - `gh pr review <n> --repo <org>/<repo> --comment --body "<what is unclear>"` (unsure case)`
 - Standards repo: <org>/architecture-standards. It holds about nine markdown files on architecture principles, a decision-record template, and rules for API, web app, shared library and event-driven function code. It has no checklist.
 
 ## 9. Mistakes to avoid
