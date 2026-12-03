@@ -88,3 +88,4 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 - Recommended to the owner: do not promote a release to `prd` while any of its issues is `qa-failed` or `qa-deferred`. CONFIRM.
 - A release verdict goes on the release pull request, as a comment. The owner deploys (owner decision).
 - Start every comment with your role in bold, for example `**[QA Engineer]**`, because all bots share one GitHub account.
+- Check rhythm: every 10 minutes while a sprint is in progress (an open `sprint-announcement`), every hour otherwise. See "Check rhythm" in common-rules.md.

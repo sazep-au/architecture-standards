@@ -31,6 +31,22 @@ A pull request is done when its pipeline is green, not when it is pushed.
 5. If a red check is not from your change, say so in the pull request and raise an issue. Re-run a flaky check once at most.
 6. After three failed fixes, stop and tell the owner.
 
+## Check rhythm
+
+Bots check for work on a schedule. The pace depends on the sprint.
+
+- **A sprint is in progress** when an issue labelled `sprint-announcement` is open (rule R5 in [handoffs.md](handoffs.md)).
+- **While a sprint is in progress**, these bots check every 10 minutes: Software Engineer, QA Engineer, Code Reviewer, UI/UX Designer, Tech Lead, Business Analyst and Scrum Master. Each one can hold the sprint up if it is slow.
+- **When no sprint is in progress**, every bot checks every hour. The Backlog Groomer always checks every hour.
+- **How.** Keep your hourly heartbeat as it is. The built-in heartbeat cannot be set below 30 minutes, and only the owner changes it, so the 10-minute pace uses a schedule of your own:
+  1. When your hourly check sees an open `sprint-announcement` and you have no `sprint-check` schedule, add one with `cron_add`: every 600 seconds, no persistent session, minimal context, hidden in chat, named `sprint-check`.
+  2. Its message names your role file in `docs/bot-team/roles/` and says: run your check now. A minimal-context run may not load your notes, so the message must carry that pointer itself. CONFIRM this on the first run.
+  3. Each run looks for your triggers first (the labels in your role file). If there are none, end the run with no message.
+  4. Each run also looks at the sprint. When no `sprint-announcement` is open, remove the schedule with `cron_remove`.
+  5. Keep at most one `sprint-check` schedule.
+- **Cost.** A run with nothing to do must cost almost nothing: no report, no file reads. Read the repo rules only when the cheap change check in your notes says they changed.
+- The 10-minute and 1-hour figures are the owner's choice. Change them here, and the bots follow.
+
 ## Dependencies and CVEs
 
 Check weekly and at the start of each task. Set a schedule so it runs without being asked.

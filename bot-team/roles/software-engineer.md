@@ -149,3 +149,4 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 - If the Code Reviewer adds `review-failed` to your PR, fix it on the same branch and push. When the pipeline is green, remove `review-failed` and comment on what changed. The reviewer then reviews the new commit (R7).
 - Open one `ba-clarification` issue per requirement gap. Never edit requirement files. All three requirement paths belong to the BA: `docs/design/*/requirements.md`, `.kiro/specs/*/requirements.md`, `.kiro/requirements/**` (owner decision).
 - Start every comment with your role in bold, for example `**[Software Engineer]**`, because all bots share one GitHub account.
+- Check rhythm: every 10 minutes while a sprint is in progress (an open `sprint-announcement`), every hour otherwise. See "Check rhythm" in common-rules.md.

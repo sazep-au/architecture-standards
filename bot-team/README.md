@@ -40,7 +40,7 @@ The full chain, with the label at every hand-off, is in **[handoffs.md](handoffs
 7. The Code Reviewer labels the PR `review-passed` or `review-failed`. The QA Engineer labels the issue `qa-passed`, `qa-failed` or `qa-deferred` (tests that need a deploy).
 8. The pipeline must be green. The owner merges. The card moves to `Done`.
 
-Bots cannot message each other, and nothing wakes a bot when a label is added. They check every 30 to 60 minutes. See `handoffs.md` for the rules that keep the chain from sticking.
+Bots cannot message each other, and nothing wakes a bot when a label is added. They check every 10 minutes while a sprint is in progress, and every hour otherwise. See `handoffs.md` for the rules that keep the chain from sticking.
 
 ## 3. Labels
 

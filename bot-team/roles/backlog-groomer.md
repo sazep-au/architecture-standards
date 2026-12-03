@@ -84,3 +84,4 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 - If the parent already has the Tech Lead's guidance, link it in each child. Do not copy it.
 - Give each `architecture-review` issue a priority and `ready` when no decision is open (R8).
 - Start every comment with your role in bold, for example `**[Backlog Groomer]**`, because all bots share one GitHub account.
+- Check rhythm: every hour, in a sprint or not. See "Check rhythm" in common-rules.md.

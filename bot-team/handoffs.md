@@ -9,7 +9,7 @@ Status: DRAFT. Written from the live Chimbuk board on 4 Dec 2026, after the Tech
 - Bots cannot message each other. Work moves by **label** on an issue or pull request.
 - The giver adds the label. The receiver removes it when it takes or finishes the work. A left-over label makes the next check pick the item up twice.
 - All bots share one GitHub account. So assignees cannot route work, and a comment does not show which bot wrote it. **Every bot comment starts with its role in bold**, for example `**[Tech Lead]**`.
-- Nothing wakes a bot when a label is added. Each bot checks about every 30 to 60 minutes. A chain of six hand-offs can take six hours. That is normal.
+- Nothing wakes a bot when a label is added. Each bot checks on a schedule: every 10 minutes while a sprint is in progress (an open `sprint-announcement`), every hour otherwise. See "Check rhythm" in [common-rules.md](common-rules.md). A chain of six hand-offs takes up to an hour in a sprint, and up to six hours outside one.
 - The owner (`<owner>`) merges every pull request, with the exception in rule R9.
 
 ## The chain
@@ -98,7 +98,7 @@ Recommended: the owner does not promote a release to `prd` while any of its issu
 
 *Why:* a verdict inside a comment is hard to count and filter. Labels show the owner the test state on the board. `qa-deferred` is needed because some tests, such as post-deploy API tests, cannot run before a deploy.
 
-**R7. The reviewer labels its verdict. The engineer clears a failure it has fixed.** On approve, the code reviewer adds `review-passed`. On request-changes it adds `review-failed`. When a newer commit fails review, the reviewer removes `review-passed`. The reviewer never removes `review-failed`. The engineer removes it, after it has pushed the fix on the same branch and the pipeline is green, and comments on what changed. The reviewer then reviews the new commit. If the reviewer passes a commit while `review-failed` is still on, it says so in a comment and the engineer removes the label. The reviewer changes no other label.
+**R7. The reviewer labels its verdict. The engineer clears a failure it has fixed.** On approve, the code reviewer adds `review-passed`. On request-changes it adds `review-failed`. When a newer commit fails review, the reviewer removes `review-passed`. The reviewer never removes `review-failed`. The engineer removes it, after it has pushed the fix on the same branch and the pipeline is green, and comments on what changed. The reviewer then reviews the new commit. If the reviewer passes a commit while `review-failed` is still on, it says so in a comment and the engineer removes the label. The reviewer changes no other label. The reviewer also watches the pull requests it has marked `review-failed`: each check, it re-reviews any such pull request that has a commit newer than its last review, whether or not the engineer has removed the label yet.
 *Why:* the labels exist, but the reviewer role file said "no labels". Only two pull requests carry them, while nine pull requests with `development-review` were merged. The owner can see at a glance which merged PRs had a review. The engineer clears `review-failed` because it is the one who knows the fix is done (the engineer's own card said so; the first version of this file had the reviewer clear it, which clashed).
 
 **R8. Architecture findings get planned.** The architect adds `sprint-planning` to every `architecture-review` issue, so the Scrum Master plans it. The groomer adds `ready` and a priority when no decision is open.

@@ -111,3 +111,4 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 - Also plan issues labelled `architecture-review` that carry `sprint-planning` (R8).
 - The engineer reads `development` and the open announcement. It does not read the board. This replaces the line about the owner pasting the hand-off.
 - Start every comment with your role in bold, for example `**[Scrum Master]**`, because all bots share one GitHub account.
+- Check rhythm: every 10 minutes while a sprint is in progress (an open `sprint-announcement`), every hour otherwise. See "Check rhythm" in common-rules.md.
