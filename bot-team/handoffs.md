@@ -1,0 +1,97 @@
+# Hand-offs by label
+
+The single map of how work moves between bots. Each role file follows it. If a role file and this file disagree, this file wins.
+
+Status: DRAFT. Written from the live Chimbuk board on 4 Dec 2026, after the Tech Lead joined the team.
+
+## How hand-offs work
+
+- Bots cannot message each other. Work moves by **label** on an issue or pull request.
+- The giver adds the label. The receiver removes it when it takes or finishes the work. A left-over label makes the next check pick the item up twice.
+- All bots share one GitHub account. So assignees cannot route work, and a comment does not show which bot wrote it. **Every bot comment starts with its role in bold**, for example `**[Tech Lead]**`.
+- Nothing wakes a bot when a label is added. Each bot checks about every 30 to 60 minutes. A chain of six hand-offs can take six hours. That is normal.
+- The owner (`<owner>`) merges every pull request, with the exception in rule R9.
+
+## The chain
+
+```
+PO -> BA ----------------------------------------------> amigos-ready + tech-review (issue)
+                                                              |                |
+                                                  Backlog Groomer          Tech Lead
+                              children: sprint-planning + ready              tech-review-completed + guidance comment
+                                                              |
+                                                       Scrum Master  (needs ready + tech-review-completed)
+                                                    development / design  (+ sprint-announcement open)
+                                                       |                       |
+                                          Software Engineer              UI/UX Designer
+                                       PR: development-review          PR: design-review
+                                       issue: qa-ready                       |
+                                          |         |                       BA: ba-approved / ba-changes-requested
+                                  Code Reviewer   QA Engineer
+                              review-passed / failed   PASS or BLOCKED
+                                          |
+                                    owner merges
+```
+
+Side paths: the engineer opens `ba-clarification` for a requirement gap (the BA answers and closes it). The BA opens `design-defect` for a design defect (the designer fixes it). The architect opens `architecture-review` issues (see R8).
+
+## Label reference
+
+| Label | On | Added by | Acted on by | Removed by |
+|---|---|---|---|---|
+| `requirement-review` | PR | BA | owner (merges) | ends with the merge |
+| `design-review` | PR | designer | BA | ends with the merge |
+| `ba-changes-requested` | design PR | BA | designer | BA, after the fixes are accepted |
+| `design-defect` | issue | BA | designer | closes with the fix pull request |
+| `ba-approved` | design PR | BA | designer | ends with the merge |
+| `amigos-ready` | issue | BA (or owner) | backlog groomer | groomer, at hand-off |
+| `tech-review` | issue | BA (with `amigos-ready`), Scrum Master, Tech Lead, engineer | Tech Lead | Tech Lead, when it adds `tech-review-completed` |
+| `tech-review-completed` | issue | Tech Lead | engineer (start gate), Scrum Master (hand-off gate) | nobody |
+| `sprint-planning` | issue | groomer (or designer or architect, see R8) | Scrum Master | Scrum Master, at hand-off |
+| `ready` | issue | groomer | Scrum Master (hand-off gate) | nobody |
+| `development` | issue | Scrum Master | engineer | engineer, when its PR is up |
+| `design` | issue | Scrum Master | designer | designer, when its PR is up |
+| `sprint-announcement` | issue | Scrum Master | engineer, designer | Scrum Master closes the issue when the sprint ends |
+| `development-review` | PR | engineer | code reviewer | nobody |
+| `review-passed`, `review-failed` | PR | code reviewer | owner | reviewer, when it re-reviews a newer commit |
+| `qa-ready` | issue | engineer | QA engineer | QA engineer, when it posts its verdict |
+| `ba-clarification` | issue | engineer (or tech lead) | BA | BA closes the issue |
+| `architecture-review` | issue | architect | Scrum Master (via `sprint-planning`) | closes with the fix |
+| `P0`, `P1`, `P2`, `backend`, `frontend`, `infra`, `feature`, `fix`, `security` | issue | groomer | all | nobody |
+
+The old `requirements-handoff` label is retired. `amigos-ready` replaced it.
+
+## Rules that close the gaps
+
+These came from a review of the live board. Each has the reason.
+
+**R1. The start gate.** The Scrum Master adds `development` only to an issue that has `ready` and `tech-review-completed`. If an issue has `ready` but no tech label, the Scrum Master adds `tech-review` and waits. The engineer starts only an issue with `development` and `tech-review-completed`, in a sprint whose `sprint-announcement` is open.
+*Why:* 14 of the 17 `development` issues had neither tech label. The engineer skips them, and nobody was set to add the label, so they were stuck.
+
+**R2. The Tech Lead sweep.** Each check, the Tech Lead takes every issue labelled `tech-review`. It also looks at issues in the active sprint that have `sprint-planning` or `development` and neither tech label. It adds `tech-review` to them and reviews them. It never reviews an issue that already has `tech-review-completed`, unless the issue changed.
+*Why:* a second way to catch anything that slipped past R1.
+
+**R3. Two levels of tech review.** The Tech Lead reviews at the feature level on the `amigos-ready` issue (approach, ADR needed or not, risks) and at the task level on each child issue (files, tests, standards). Task-level guidance may link to the feature-level comment.
+*Why:* this is what the Tech Lead does today. Open question A in the README of this folder asks the owner to confirm it.
+
+**R4. Hand off in order.** The Scrum Master hands off a sprint's issues in dependency order and priority order (`P0` first). An issue with an open dependency does not get `development` or `design`.
+*Why:* `ready` means no open dependency or decision. The engineer should not have to discover blocked work.
+
+**R5. The sprint gate.** The Scrum Master opens one issue labelled `sprint-announcement` when a sprint starts (title: `Sprint N started - <theme>`). It closes the issue when the sprint ends. The engineer and designer take `development` and `design` cards only while an announcement is open.
+*Why:* the label exists and bots use it, but no role file named it.
+
+**R6. QA has a trigger.** The QA engineer works issues labelled `qa-ready`. It tests, posts PASS or BLOCKED with the commit it tested, and removes `qa-ready`. A defect becomes a new issue labelled `fix` and `sprint-planning`, linked to the original.
+*Why:* the engineer adds `qa-ready`, but the QA role file named no trigger.
+
+**R7. The reviewer labels its verdict.** On approve, the code reviewer adds `review-passed`. On request-changes it adds `review-failed`. When it reviews a newer commit it removes the other label. It changes no other label.
+*Why:* the labels exist, but the reviewer role file said "no labels". Only two pull requests carry them, while nine pull requests with `development-review` were merged. The owner can see at a glance which merged PRs had a review.
+
+**R8. Architecture findings get planned.** The architect adds `sprint-planning` to every `architecture-review` issue, so the Scrum Master plans it. The groomer adds `ready` and a priority when no decision is open.
+*Why:* 3 of the 4 open `architecture-review` issues had `ready` but no `sprint-planning`, so nobody would ever plan them.
+
+**R9. The designer merges design pull requests (pending the owner).** The designer's role file says it squash-merges its own `design/` pull request once `ba-approved` is on, checks are green, and `ba-changes-requested` is off. This is an exception to "a bot never merges". It stays only if the owner confirms it (question B).
+
+**R10. Answered means closed.** The BA closes a `ba-clarification` issue when its answer is on the issue and any spec change is merged.
+*Why:* 18 were open and none had ever been closed, the oldest for over a day.
+
+**R11. One owner per label.** Only the "Added by" bot adds a label, and only the "Removed by" bot removes it. A bot that finds a label wrong comments on the issue and tells the owner. It does not fix another bot's label.
