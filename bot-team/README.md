@@ -8,64 +8,41 @@ Placeholders: `<product>` (short name, for example `acme`), `<Product>` (display
 
 ## 1. The team
 
-Six bots per product. Each has its own workspace, memory and brief.
+Eight bots per product. Each has its own workspace, memory and brief.
 
 | Bot name | Display name | Job in one line | Role file |
 |---|---|---|---|
-| `<product>` | `<Product> Software Engineer` | Builds issues as pull requests, one per issue. | [roles/software-engineer.md](roles/software-engineer.md) |
+| `<product>` | `<Product> Software Engineer` | Builds `development` issues as pull requests, one per issue. | [roles/software-engineer.md](roles/software-engineer.md) |
 | `<product>-business-analyst` | `<Product> Business Analyst` | Owns requirements. Reviews designs. Answers developer questions. | [roles/business-analyst.md](roles/business-analyst.md) |
 | `<product>-backlog-groomer` | `<Product> Backlog Groomer` | Breaks signed-off features into small issues. | [roles/backlog-groomer.md](roles/backlog-groomer.md) |
-| `<product>-scrum-master` | `<Product> Scrum Master` | Plans sprints and keeps the board true. | [roles/scrum-master.md](roles/scrum-master.md) |
+| `<product>-scrum-master` | `<Product> Scrum Master` | Plans sprints, keeps the board true, hands issues to the builders. | [roles/scrum-master.md](roles/scrum-master.md) |
+| `<product>-tech-lead` | `<Product> Tech Lead` | Gives technical guidance on each issue before it is built. | [roles/tech-lead.md](roles/tech-lead.md) |
+| `<product>-ui-ux-designer` | `<Product> UI/UX Designer` | Designs the screens and opens design pull requests. | [roles/ui-ux-designer.md](roles/ui-ux-designer.md) |
 | `<product>-code-reviewer` | `<Product> Code Reviewer` | Reviews pull requests against the architecture standards. | [roles/code-reviewer.md](roles/code-reviewer.md) |
-| `<product>-qa-engineer` | `<Product> QA Engineer` | Owns the test plan and tests. Gives the deploy verdict. | [roles/qa-engineer.md](roles/qa-engineer.md) |
+| `<product>-qa-engineer` | `<Product> QA Engineer` | Owns the test plan and tests. Gives the PASS or BLOCKED verdict. | [roles/qa-engineer.md](roles/qa-engineer.md) |
 
 People: the **product owner (PO)** decides requirements and open questions. The **owner** (`<owner>`) approves sprints and bot-to-bot requests, and merges every pull request. They can be the same person.
 
-Related but outside the set: a UI/UX designer bot opens design pull requests (label `design-review`). An architect bot raises `architecture-review` issues. Add them if the product needs them.
+An architect bot also raised `architecture-review` issues on Chimbuk. It has no role file yet. Add it if the product needs one.
 
 ## 2. How work flows
 
-```
-PO -> Business Analyst -> Backlog Groomer -> Scrum Master -> Software Engineer -> Code Reviewer -> owner merges
-          ^  |                                                     |                  
-          |  +-- design-review / ba-approved (design PRs)         +-- ba-clarification (gaps) back to the BA
-          QA Engineer: test plan, tests, PASS/BLOCKED verdict before deploy
-```
+The full chain, with the label at every hand-off, is in **[handoffs.md](handoffs.md)**. In short:
 
-1. The PO gives the BA a feature. The BA writes `.kiro/specs/<feature>/requirements.md` and opens a pull request (label `requirement-review`, branch prefix `doc/`). The PO decides open questions. The BA records each decision in `.kiro/requirements/decisions-log.md`.
-2. The designer opens a design pull request (label `design-review`). The BA reviews it, approves by comment, and adds `ba-approved`. A defect goes to an issue labelled `design-defect`.
-3. When the requirements are merged and the design is `ba-approved`, the BA opens one issue labelled `amigos-ready`.
-4. The Backlog Groomer splits it into small issues. Each gets `sprint-planning`, an area (`backend`, `frontend`, `infra`) and a priority (`P0` to `P2`), plus `Parent:` and `Depends on:` lines. It adds `ready` only when no dependency is open and no owner decision is missing.
-5. The Scrum Master puts the `sprint-planning` issues on the project board, grouped into themed sprints (fields `Sprint`, `Status`). The owner approves each sprint before it starts, and the Scrum Master marks it active with its order on the board. A new sprint starts only after the last one is done, deployed and tested.
-6. The Software Engineer reads the active sprint on the board and builds its `ready` issues in order, one pull request each, labelled `development-review`. It moves the card to `In Progress`.
-7. The Code Reviewer reviews pull requests labelled `development-review` against `architecture-standards`. It approves a passing pull request and requests changes on a failing one. It never merges and changes no labels.
-8. The QA Engineer keeps the test plan and tests. Its verdict is PASS or BLOCKED. PASS needs the latest run of every API suite green. It posts the verdict on the release pull request. The owner deploys.
-9. The pipeline must be green. The owner merges. The issue closes and the card moves to `Done`. `main` is not protected, so the owner is the only gate.
-10. If the engineer finds a gap in a requirement, it opens a separate issue labelled `ba-clarification`. The BA answers. The engineer never edits requirement files.
+1. The PO gives the BA a feature. The BA writes the requirements and the PO decides the open questions.
+2. The designer opens a design pull request. The BA approves it (`ba-approved`) or asks for changes (`ba-changes-requested`).
+3. The BA opens an issue labelled `amigos-ready` and `tech-review`.
+4. The Backlog Groomer splits it into small issues (`sprint-planning`, `ready`). The Tech Lead gives guidance and adds `tech-review-completed`.
+5. The Scrum Master plans a sprint, the owner approves it, and the Scrum Master opens a `sprint-announcement`. It hands each `ready` issue to the builder with `development` (code) or `design` (screens).
+6. The Software Engineer builds it. The PR gets `development-review`. The issue gets `qa-ready`.
+7. The Code Reviewer labels the PR `review-passed` or `review-failed`. The QA Engineer labels the issue `qa-passed`, `qa-failed` or `qa-deferred` (tests that need a deploy).
+8. The pipeline must be green. The owner merges. The card moves to `Done`.
 
-**Hand-offs between bots.** Bots cannot message each other's chats. They hand work over through GitHub: labels, issues, pull requests and the project board. For example, the engineer reads the active sprint from the board. Nothing starts a bot when a label is added. Bots check for work every 30 to 60 minutes on a schedule, or when you ask.
+Bots cannot message each other, and nothing wakes a bot when a label is added. They check every 30 to 60 minutes. See `handoffs.md` for the rules that keep the chain from sticking.
 
 ## 3. Labels
 
-Create them with [scripts/create-labels.sh](scripts/create-labels.sh). Run it once per repo.
-
-| Label | Set by | Meaning |
-|---|---|---|
-| `requirement-review` | BA | Requirements change for PO review. |
-| `design-review` | designer | Design pull request waiting for BA review. |
-| `ba-approved` | BA | Design approved by the BA. |
-| `design-defect` | BA | Defect in a design. The designer fixes it. |
-| `amigos-ready` | BA | Requirements and design signed off. Ready for the groomer. |
-| `sprint-planning` | groomer | The sprint pool: code work for the Scrum Master to plan. |
-| `backlog` | groomer | Groomed, not started. |
-| `ready` | groomer | No open dependency or decision. A bot can pick it up. The groomer sets it together with `sprint-planning`. |
-| `development-review` | engineer | Pull request ready for review. |
-| `ba-clarification` | engineer | Requirement gap. The BA clarifies. |
-| `architecture-review` | architect | Found by an architecture review. |
-| `backend`, `frontend`, `infra` | groomer | Area. |
-| `P0`, `P1`, `P2` | groomer | Priority. |
-| `feature`, `fix`, `security` | any bot | Type. |
-| `needs-approval`, `approved` | bot / owner | The cross-repo approval gate (see [common-rules.md](common-rules.md)). |
+Create them with [scripts/create-labels.sh](scripts/create-labels.sh). Run it once per repo. Who adds, reads and removes each label is in [handoffs.md](handoffs.md).
 
 Spell `sprint-planning` exactly. A misspelled twin label once split the issues across two labels.
 
@@ -89,8 +66,10 @@ Steps marked **you** need a person. A bot cannot do them.
    kirocrew agent create --name <product>-scrum-master --display-name "<Product> Scrum Master"
    kirocrew agent create --name <product>-code-reviewer --display-name "<Product> Code Reviewer"
    kirocrew agent create --name <product>-qa-engineer --display-name "<Product> QA Engineer"
+   kirocrew agent create --name <product>-tech-lead --display-name "<Product> Tech Lead"
+   kirocrew agent create --name <product>-ui-ux-designer --display-name "<Product> UI/UX Designer"
    ```
-7. Put the briefs in the product repo. Copy [common-rules.md](common-rules.md) and the `roles/` folder to `docs/bot-team/`, replace the placeholders, and open a pull request. Merge it. The briefs then live in GitHub, not on one laptop. **Why this matters:** a bot's role is not stored in its agent spec (the spec stays empty). It lives in the bot's notes and chat. These files are the only durable copy.
+7. Put the briefs in the product repo. Copy [common-rules.md](common-rules.md), [handoffs.md](handoffs.md) and the `roles/` folder to `docs/bot-team/`, replace the placeholders, and open a pull request. Merge it. The briefs then live in GitHub, not on one laptop. **Why this matters:** a bot's role is not stored in its agent spec (the spec stays empty). It lives in the bot's notes and chat. These files are the only durable copy.
 8. Start each bot with this message:
    > Read docs/bot-team/common-rules.md and docs/bot-team/roles/<role>.md in the repo, then start. Set up your weekly checks and tell me what you could not prove (the CONFIRM items).
 9. Ask each bot, after its first weeks, to fix its own role file as a pull request. This settles the **CONFIRM** items.
@@ -98,11 +77,11 @@ Steps marked **you** need a person. A bot cannot do them.
 
 ## 5. Acceptance check
 
-- [ ] Six bots exist and each answers in its own thread.
+- [ ] Eight bots exist and each answers in its own thread.
 - [ ] The role files are merged into `docs/bot-team/` of the product repo.
 - [ ] All labels in section 3 exist, and the board has the three fields.
 - [ ] Closing an issue moves its card to Done.
-- [ ] Dry run: the BA writes one small requirement. It reaches `amigos-ready`. The groomer makes issues, one marked `ready`. The Scrum Master plans a sprint and the owner approves it. The engineer opens a pull request. CI is green. The reviewer reviews it. The owner merges. The board shows Done.
+- [ ] Dry run: the BA writes one small requirement. It reaches `amigos-ready`. The groomer makes issues, one marked `ready`. The Tech Lead adds `tech-review-completed`. The Scrum Master plans a sprint, the owner approves it, and the Scrum Master hands the issue over with `development`. The engineer opens a pull request. CI is green. The reviewer reviews it. The owner merges. The board shows Done.
 - [ ] A bot that finds a problem in another repo opens a `request:` issue there and waits for `approved`.
 
 ## 6. What changes per product
@@ -117,12 +96,15 @@ Steps marked **you** need a person. A bot cannot do them.
 | Branch prefixes that run CI | | Per repo. Read its CI workflow. |
 | Sign-in and identity provider | | Per product. May be out of scope for the BA. |
 
-## 7. Known gaps
+## 7. Open questions for the owner
 
-- The Code Reviewer has done one review pass.
-- The QA Engineer has written no tests yet. Its verdict may describe an older commit than the one that ships. It must check the commit.
-- The designer and architect bots are outside this kit.
-- The role files still carry some CONFIRM marks that only weeks of use will settle.
+Each has a default already written into the files. Change the file if you answer differently.
+
+- **A. Tech review level.** The Tech Lead reviews the feature (on the `amigos-ready` issue) and each child task. Default: both levels (rule R3).
+- **B. Designer merges.** The designer squash-merges its own `design/` pull request after `ba-approved` and green checks. Default: allowed for design pull requests only (rule R9).
+- **C. Architecture findings.** The architect adds `sprint-planning` to `architecture-review` issues so they get planned. Default: yes (rule R8).
+
+Known weak spots: the Code Reviewer and the QA Engineer have little history. The Tech Lead wrote its own card after one day of work. The architect has no role file.
 
 ## 8. Do not put in this repo
 

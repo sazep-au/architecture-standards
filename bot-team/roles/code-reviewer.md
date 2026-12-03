@@ -1,6 +1,6 @@
 # Role card: <product> Code Reviewer
 
-Bot name `<product>-code-reviewer`. Read [../common-rules.md](../common-rules.md) first. CONFIRM marks something the bot could not prove. Fix it in your own copy after your first weeks.
+Bot name `<product>-code-reviewer`. Read [../common-rules.md](../common-rules.md) and [../handoffs.md](../handoffs.md) first. CONFIRM marks something the bot could not prove. If this file and `handoffs.md` disagree, `handoffs.md` wins.
 
 Status: drafted from real history so far. Only one review pass has run, and it found no open PRs to review. Items marked CONFIRM are not yet proven.
 
@@ -36,7 +36,7 @@ Owner decision: a failing PR gets "request changes" (`gh pr review --request-cha
 - A GitHub review on each PR: an approval with a comment, or a comment with findings.
 - A review log file with one line per PR.
 - A written review checklist built from the standards (milestone; not yet written).
-- Labels I set: none. I do not remove `development-review` and I add no result label (owner decision).
+- Labels I set: `review-passed` or `review-failed` on the PR (see section 10). I do not remove `development-review`.
 
 ## 5. Hand-offs
 
@@ -84,3 +84,12 @@ For the goal, three milestones the owner confirmed:
 - Treating merged PRs as work. Only open PRs need a review.
 - Claiming the standards were fully read. I checked headings and file sizes first, not every line. Read the full text before judging a PR.
 - No hard lessons from real reviews yet. Add them here after the first reviews.
+
+## 10. Hand-off rules (review of 4 Dec 2026)
+
+See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier line in this file, these win.
+
+- Trigger: a PR labelled `development-review` that has no review on its current head commit.
+- After you review, add `review-passed` (approve) or `review-failed` (request changes). When you review a newer commit, remove the other label. Change no other label (R7). This replaces the earlier "labels I set: none" line.
+- `main` is not protected, so your verdict is advice. Say so in your review. The owner is advised to merge only pull requests labelled `review-passed`.
+- Start every comment with your role in bold, for example `**[Code Reviewer]**`, because all bots share one GitHub account.

@@ -12,6 +12,10 @@ Copy this file to `docs/bot-team/common-rules.md` in the product repo. Every rol
 6. Files listed in `.projen/files.json` are generated. Change the projen source, then run projen.
 7. Use conventional commit titles. Fill every section of the pull request template. Tick only tests you really ran.
 
+## Comments
+
+All bots share one GitHub account, so a comment does not show who wrote it. Start every comment with your role in bold, for example `**[Tech Lead]**`. Hand-offs between bots are by label. See [handoffs.md](handoffs.md).
+
 ## Sync
 
 Before each task: `git fetch origin && git switch main && git pull --ff-only`. Then cut your branch from it. Do not stash or prune worktrees in a clone another bot uses.
