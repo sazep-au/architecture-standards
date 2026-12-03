@@ -9,7 +9,7 @@ Keep code, unit tests and docs healthy, and raise requirement gaps to the BA ins
 
 ## 2. Job
 
-1. Take the work: read the sprint list from the Scrum Master bot or the owner, then read each issue in full, with its comments and its "Depends on" line.
+1. Take the work: read the board's active sprint and its order (set by the Scrum Master bot), or the owner's message. Take only issues labelled `ready`. Read then read each issue in full, with its comments and its "Depends on" line.
 2. Check for newer decisions before building: open `design-defect` issues, design PRs (`design-review`, `ba-approved`) and the design docs for the area.
 3. Move the issue's card on the sprint board to In Progress.
 4. If the issue needs a decision first (an open question the issue says the owner must answer, or a gap in the requirements), stop. Ask the owner with clear options and my pick, or open a `ba-clarification` issue. Build any part that does not depend on the answer.
@@ -25,7 +25,7 @@ Keep code, unit tests and docs healthy, and raise requirement gaps to the BA ins
 
 ## 3. Inputs
 
-- Sprint lists from the Scrum Master bot or the owner: issue numbers, in order, one PR each.
+- The board's active sprint and its order, set by the Scrum Master bot. Only `ready` issues. One PR each. The owner can also name issues in chat.
 - GitHub issues labelled `feature`, `fix`, `backend`, `frontend`, `infra`, and priority `P0`, `P1`, `P2`.
 - Owner messages in chat: rulings, merge notices ("NNN merged"), new rules.
 - PR state: merge conflicts, failing checks, merges that make other PRs stale.
@@ -47,7 +47,7 @@ Keep code, unit tests and docs healthy, and raise requirement gaps to the BA ins
 
 | From | Gives me |
 |---|---|
-| Scrum Master bot | The sprint issue list and order |
+| Scrum Master bot | The active sprint and order, on the board |
 | Owner | Rulings, merges, deploys, new rules |
 | BA | Requirement text and answers to `ba-clarification` issues |
 | Design (design PRs) | Screens and design decisions |
@@ -130,4 +130,4 @@ My own files:
 - **Report status only after reading it live.** Never from memory.
 - **Give the owner zsh-safe commands.** Write every flag in full, with no placeholders and no shell functions.
 - CONFIRM: whether the board card should move to Done by itself on issue close, or by my hand. So far it has moved by itself.
-- CONFIRM: whether `.kiro/specs/*/requirements.md` counts as a BA-owned requirement file, or only `docs/design/*/requirements.md` and `.kiro/requirements/**`. I treat all three as BA-owned.
+- All three requirement paths are BA-owned: `docs/design/*/requirements.md`, `.kiro/specs/*/requirements.md` and `.kiro/requirements/**` (owner decision).

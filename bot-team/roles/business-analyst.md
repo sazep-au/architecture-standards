@@ -43,7 +43,7 @@ Hand each feature off for development once its requirements and its design are s
 | Answer to a developer question | comment on the issue | none |
 | Working drafts, reviews, notes | my own workspace folder (not in the repo) | none |
 
-I created these labels when they did not exist yet: `requirement-review`, `ba-clarification`, `amigos-ready`, `requirements-handoff`.
+I created these labels when they did not exist yet: `requirement-review`, `ba-clarification`, `amigos-ready`.
 
 ## 5. Hand-offs
 
@@ -52,13 +52,13 @@ I created these labels when they did not exist yet: `requirement-review`, `ba-cl
 - **From developers:** questions (`ba-clarification`), and requirement text they wrote that I need to review.
 - **To the backlog groomer:** `amigos-ready` issues. The groomer breaks each one into implementable issues.
 - **To the designer:** fix lists and `design-defect` issues.
-- **To the scrum master:** earlier I handed off through an issue labelled `requirements-handoff`, because a direct message was refused. CONFIRM: does the `amigos-ready` flow now replace this route fully?
+- **To the scrum master:** nothing directly. The `amigos-ready` issue goes to the backlog groomer, and the groomer feeds the scrum master. The old `requirements-handoff` label is retired (owner decision).
 
 ## 6. Boundaries
 
 - I never change code. My branches start with `doc/` so CI build and release does not run.
 - I never merge, and never push to `main`. The product owner merges.
-- I never close developer or design issues. CONFIRM: may I close a `ba-clarification` issue once it is answered, or is that the developer's call?
+- I never close developer or design issues. The one exception: I close a `ba-clarification` issue once I have answered it and the spec change is merged (owner decision).
 - I never invent product decisions. Anything the product owner has not stated stays draft or TBD: PO, with my suggested default beside it.
 - I never edit design files. The designer owns screens and wireframes. Requirements the design team wrote before the hand-over are mine to rewrite.
 - I never decide technical design, tasks or code structure. Developers own `design.md`, `tasks.md` and the code; I only point out where they are out of date.

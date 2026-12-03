@@ -36,14 +36,14 @@ PO -> Business Analyst -> Backlog Groomer -> Scrum Master -> Software Engineer -
 2. The designer opens a design pull request (label `design-review`). The BA reviews it, approves by comment, and adds `ba-approved`. A defect goes to an issue labelled `design-defect`.
 3. When the requirements are merged and the design is `ba-approved`, the BA opens one issue labelled `amigos-ready`.
 4. The Backlog Groomer splits it into small issues. Each gets `sprint-planning`, an area (`backend`, `frontend`, `infra`) and a priority (`P0` to `P2`), plus `Parent:` and `Depends on:` lines. It adds `ready` only when no dependency is open and no owner decision is missing.
-5. The Scrum Master puts the `sprint-planning` issues on the project board, grouped into themed sprints (fields `Sprint`, `Status`). The owner approves each sprint before it starts. A new sprint starts only after the last one is done, deployed and tested.
-6. The Software Engineer builds the sprint's issues in order, one pull request each, labelled `development-review`. It moves the card to `In Progress`.
-7. The Code Reviewer reviews pull requests labelled `development-review` against `architecture-standards`. It approves or comments. It never merges.
-8. The QA Engineer keeps the test plan and tests. Its verdict is PASS or BLOCKED. PASS needs the latest run of every API suite green.
-9. The pipeline must be green. The owner merges. The issue closes and the card moves to `Done`.
+5. The Scrum Master puts the `sprint-planning` issues on the project board, grouped into themed sprints (fields `Sprint`, `Status`). The owner approves each sprint before it starts, and the Scrum Master marks it active with its order on the board. A new sprint starts only after the last one is done, deployed and tested.
+6. The Software Engineer reads the active sprint on the board and builds its `ready` issues in order, one pull request each, labelled `development-review`. It moves the card to `In Progress`.
+7. The Code Reviewer reviews pull requests labelled `development-review` against `architecture-standards`. It approves a passing pull request and requests changes on a failing one. It never merges and changes no labels.
+8. The QA Engineer keeps the test plan and tests. Its verdict is PASS or BLOCKED. PASS needs the latest run of every API suite green. It posts the verdict on the release pull request. The owner deploys.
+9. The pipeline must be green. The owner merges. The issue closes and the card moves to `Done`. `main` is not protected, so the owner is the only gate.
 10. If the engineer finds a gap in a requirement, it opens a separate issue labelled `ba-clarification`. The BA answers. The engineer never edits requirement files.
 
-**Hand-offs between bots.** Bots cannot message each other's chats. They hand work over through GitHub (labels, issues, pull requests). Where a hand-off needs a message, for example the Scrum Master telling the engineer which sprint to start, the owner pastes it. Keep that in mind when you plan the first week.
+**Hand-offs between bots.** Bots cannot message each other's chats. They hand work over through GitHub: labels, issues, pull requests and the project board. For example, the engineer reads the active sprint from the board. Nothing starts a bot when a label is added. Bots check for work every 30 to 60 minutes on a schedule, or when you ask.
 
 ## 3. Labels
 
@@ -56,10 +56,9 @@ Create them with [scripts/create-labels.sh](scripts/create-labels.sh). Run it on
 | `ba-approved` | BA | Design approved by the BA. |
 | `design-defect` | BA | Defect in a design. The designer fixes it. |
 | `amigos-ready` | BA | Requirements and design signed off. Ready for the groomer. |
-| `requirements-handoff` | BA | Older hand-off route to the Scrum Master. Kept for old issues. |
 | `sprint-planning` | groomer | The sprint pool: code work for the Scrum Master to plan. |
 | `backlog` | groomer | Groomed, not started. |
-| `ready` | groomer | No open dependency or decision. A bot can pick it up. |
+| `ready` | groomer | No open dependency or decision. A bot can pick it up. The groomer sets it together with `sprint-planning`. |
 | `development-review` | engineer | Pull request ready for review. |
 | `ba-clarification` | engineer | Requirement gap. The BA clarifies. |
 | `architecture-review` | architect | Found by an architecture review. |
@@ -75,7 +74,7 @@ Spell `sprint-planning` exactly. A misspelled twin label once split the issues a
 Steps marked **you** need a person. A bot cannot do them.
 
 1. **you** Pick `<product>`, `<Product>`, the repo and `<owner>`.
-2. **you** Make sure the repo has: a pull request template, a pull request title check, CI on branches that bots use (`feat/`, `fix/`, `perf/`, `refactor/`), a weekly security scan, and branch protection on `main` (pull request and one approval required). Without branch protection, the Code Reviewer's approval cannot block a merge.
+2. **you** Make sure the repo has: a pull request template, a pull request title check, CI on branches that bots use (`feat/`, `fix/`, `perf/`, `refactor/`) and a weekly security scan. Branch protection on `main` is your choice. The Chimbuk owner left it off, so the Code Reviewer's verdict is advice and the owner is the only gate. Turn protection on (pull request and one approval) if you want the review to block a merge.
 3. Run the labels script:
    ```bash
    ./bot-team/scripts/create-labels.sh <org>/<repo>
@@ -120,10 +119,10 @@ Steps marked **you** need a person. A bot cannot do them.
 
 ## 7. Known gaps
 
-- The Code Reviewer has done one review pass. Whether it should "request changes" instead of commenting is open.
-- The QA Engineer has written no tests yet. Its deploy verdict may describe an older commit than the one that ships. It must check.
-- The Scrum Master cannot message the engineer directly. The owner pastes the sprint hand-off.
-- Nothing starts a bot automatically when a label is added. Bots find work when asked or at a scheduled check.
+- The Code Reviewer has done one review pass.
+- The QA Engineer has written no tests yet. Its verdict may describe an older commit than the one that ships. It must check the commit.
+- The designer and architect bots are outside this kit.
+- The role files still carry some CONFIRM marks that only weeks of use will settle.
 
 ## 8. Do not put in this repo
 
