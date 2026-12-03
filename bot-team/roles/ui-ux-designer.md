@@ -140,3 +140,4 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 - Never remove `ba-changes-requested`. The BA does (R11).
 - After a defect fix merges, open the `Plan fix: <defect>` issue with `sprint-planning` as before. The groomer adds `ready`.
 - Start every comment with your role in bold, for example `**[UI/UX Designer]**`, because all bots share one GitHub account.
+- Check rhythm: every 10 minutes while a sprint is in progress (an open `sprint-announcement`), every hour otherwise. See "Check rhythm" in common-rules.md.

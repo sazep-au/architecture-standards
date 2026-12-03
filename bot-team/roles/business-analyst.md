@@ -108,3 +108,4 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 - When a feature is ready, open one issue labelled `amigos-ready` and `tech-review` together. The groomer removes `amigos-ready` at hand-off. Do not add it back. The Tech Lead removes `tech-review`.
 - `ba-changes-requested` is yours to add and to remove (R11). The designer never removes it.
 - Start every comment with your role in bold, for example `**[Business Analyst]**`, because all bots share one GitHub account.
+- Check rhythm: every 10 minutes while a sprint is in progress (an open `sprint-announcement`), every hour otherwise. See "Check rhythm" in common-rules.md.
