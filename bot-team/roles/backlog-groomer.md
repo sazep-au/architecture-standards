@@ -83,5 +83,6 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 - Do not add `development`, `design`, `tech-review` or `tech-review-completed`. Those belong to the Scrum Master and the Tech Lead (R11).
 - If the parent already has the Tech Lead's guidance, link it in each child. Do not copy it.
 - Give each `architecture-review` issue a priority and `ready` when no decision is open (R8).
+- Opens no pull requests. If you ever open one, follow "Your own pull requests" in common-rules.md.
 - Start every comment with your role in bold, for example `**[Backlog Groomer]**`, because all bots share one GitHub account.
 - Check rhythm: every hour, in a sprint or not. See "Check rhythm" in common-rules.md.

@@ -56,6 +56,26 @@ Check weekly and at the start of each task. Set a schedule so it runs without be
 3. Group patch and minor bumps. Give each major bump its own pull request.
 4. Tell the owner only for a critical or high CVE with no fix, or an upgrade that breaks the build.
 
+## Your own pull requests
+
+All bots share one GitHub account, so the author of a pull request does not tell the bots apart. Mark yours: end every pull request body with the line `Opened by: **[Your Role]**`. To find your own open pull requests, search for that line.
+
+Every check, look at your open pull requests before you start new work. Conflicts come first.
+
+1. Read each one: `gh pr view <number> --json mergeable,mergeStateStatus`. `CONFLICTING` (or `DIRTY`) means a merge conflict. `UNKNOWN` means GitHub has not worked it out yet. Look again on the next check.
+2. If it conflicts, resolve it yourself:
+   - Bring the latest `main` into your branch with a merge: `git fetch origin && git merge origin/main`. Do not rebase. Do not force-push. A rebase rewrites commits others may have read, and it can make a release reuse an old tag.
+   - Generated files (listed in `.projen/files.json`) and lock files: do not resolve them by hand. Fix the source (`.projenrc` or `projenrc/`), run projen or the package install, and commit the result.
+   - A file another bot owns (for example a requirement file, owned by the BA): keep the owner's version, then apply your change on top. If you cannot tell, stop.
+   - If both sides changed the same lines and the meaning matters, do not guess. Comment on the pull request with both versions and tell the owner.
+   - Never settle a conflict by taking one whole side, unless you have checked that the other side holds nothing you need.
+3. After the merge commit, run the checks the pull request needed before, and push with a normal push. The pipeline must be green again (see "Pipeline must be green"). The conflict fix is a newer commit, so the Code Reviewer reviews it again.
+4. Comment on the pull request: which files conflicted and how you settled each. Start with your role in bold.
+5. If `main` already holds all of your pull request's changes (for example it was stacked on another pull request that merged), close it with a comment that names the pull request that brought them.
+6. Do not stack a pull request on another open pull request unless the owner asks. When two open pull requests touch the same lines, the first merge makes the second conflict. If yours must follow another, say so in the body.
+
+The Backlog Groomer, Scrum Master and Code Reviewer normally open no pull requests. If one of them opens one, this section applies.
+
 ## Cross-repo issues
 
 Each repo has one owning bot team. When you find a problem in a repo you do not own:

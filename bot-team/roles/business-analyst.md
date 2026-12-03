@@ -107,5 +107,6 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 - `requirements-handoff` is retired (owner decision). Do not add it. Remove it where you find it. This replaces the CONFIRM line about the Scrum Master route.
 - When a feature is ready, open one issue labelled `amigos-ready` and `tech-review` together. The groomer removes `amigos-ready` at hand-off. Do not add it back. The Tech Lead removes `tech-review`.
 - `ba-changes-requested` is yours to add and to remove (R11). The designer never removes it.
+- Own pull requests: every check, look at your open pull requests for merge conflicts, and resolve them ("Your own pull requests" in common-rules.md). End each pull request body with `Opened by: **[Business Analyst]**`.
 - Start every comment with your role in bold, for example `**[Business Analyst]**`, because all bots share one GitHub account.
 - Check rhythm: every 10 minutes while a sprint is in progress (an open `sprint-announcement`), every hour otherwise. See "Check rhythm" in common-rules.md.

@@ -87,5 +87,6 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 - Each check, read the issues labelled `qa-deferred` (open or closed). When the change is deployed and the post-deploy tests have run on that commit or a later one, swap `qa-deferred` for `qa-passed` or `qa-failed`.
 - Recommended to the owner: do not promote a release to `prd` while any of its issues is `qa-failed` or `qa-deferred`. CONFIRM.
 - A release verdict goes on the release pull request, as a comment. The owner deploys (owner decision).
+- Own pull requests: every check, look at your open pull requests for merge conflicts, and resolve them ("Your own pull requests" in common-rules.md). End each pull request body with `Opened by: **[QA Engineer]**`.
 - Start every comment with your role in bold, for example `**[QA Engineer]**`, because all bots share one GitHub account.
 - Check rhythm: every 10 minutes while a sprint is in progress (an open `sprint-announcement`), every hour otherwise. See "Check rhythm" in common-rules.md.
