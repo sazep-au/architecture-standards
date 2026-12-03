@@ -104,7 +104,7 @@ Each has a default already written into the files. Change the file if you answer
 - **B. Designer merges.** The designer squash-merges its own `design/` pull request after `ba-approved` and green checks. Default: allowed for design pull requests only (rule R9).
 - **C. Architecture findings.** The architect adds `sprint-planning` to `architecture-review` issues so they get planned. Default: yes (rule R8).
 
-Known weak spots: the Code Reviewer and the QA Engineer have little history. the Tech Lead wrote its own card after one day of work. The architect has no role file.
+Known weak spots: the Code Reviewer and the QA Engineer have little history. The Tech Lead wrote its own card after one day of work. The architect has no role file.
 
 ## 8. Do not put in this repo
 
