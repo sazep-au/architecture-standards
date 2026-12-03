@@ -45,7 +45,7 @@ Side paths: the engineer opens `ba-clarification` for a requirement gap (the BA 
 | `design-defect` | issue | BA | designer | closes with the fix pull request |
 | `ba-approved` | design PR | BA | designer | ends with the merge |
 | `amigos-ready` | issue | BA (or owner) | backlog groomer | groomer, at hand-off |
-| `tech-review` | issue | BA (with `amigos-ready`), Scrum Master, Tech Lead, engineer | Tech Lead | Tech Lead, when it adds `tech-review-completed` |
+| `tech-review` | issue | BA (with `amigos-ready`), Scrum Master, engineer, owner | Tech Lead | Tech Lead, when it adds `tech-review-completed` |
 | `tech-review-completed` | issue | Tech Lead | engineer (start gate), Scrum Master (hand-off gate) | nobody |
 | `sprint-planning` | issue | groomer (or designer or architect, see R8) | Scrum Master | Scrum Master, at hand-off |
 | `ready` | issue | groomer | Scrum Master (hand-off gate) | nobody |
@@ -68,14 +68,14 @@ The old `requirements-handoff` label is retired. `amigos-ready` replaced it.
 
 These came from a review of the live board. Each has the reason.
 
-**R1. The start gate.** The Scrum Master adds `development` only to an issue that has `ready` and `tech-review-completed`. If an issue has `ready` but no tech label, the Scrum Master adds `tech-review` and waits. The engineer starts only an issue with `development` and `tech-review-completed`, in a sprint whose `sprint-announcement` is open.
-*Why:* 14 of the 17 `development` issues had neither tech label. The engineer skips them, and nobody was set to add the label, so they were stuck.
+**R1. The start gate.** The Scrum Master adds `development` only to an issue that has `ready` and `tech-review-completed`. If an issue has `ready` but no tech label, the Scrum Master adds `tech-review` and waits. When it plans an upcoming sprint, it adds `tech-review` to every issue in that sprint that has neither tech label, so the guidance is ready before the sprint starts. The engineer starts only an issue with `development` and `tech-review-completed`, in a sprint whose `sprint-announcement` is open.
+*Why:* 14 of the 17 `development` issues had neither tech label. The engineer skips them, and nobody was set to add the label, so they were stuck. A one-off pass by the Tech Lead on 4 Dec cleared them, but new issues arrive every day.
 
-**R2. The Tech Lead sweep.** Each check, the Tech Lead takes every issue labelled `tech-review`. It also looks at issues in the active sprint that have `sprint-planning` or `development` and neither tech label. It adds `tech-review` to them and reviews them. It never reviews an issue that already has `tech-review-completed`, unless the issue changed.
-*Why:* a second way to catch anything that slipped past R1.
+**R2. The Tech Lead works the label.** Each check, the Tech Lead takes every issue labelled `tech-review`. It adds `tech-review` itself only when the owner asks. It never reviews an issue that already has `tech-review-completed`, unless the issue changed. If `tech-review` is added to an issue that already has guidance and nothing has changed, the Tech Lead replies with a link to its guidance and removes `tech-review`.
+*Why:* one label, one trigger, one owner (R11). On 4 Dec, three feature issues carried both labels after `tech-review` was added again.
 
-**R3. Two levels of tech review.** The Tech Lead reviews at the feature level on the `amigos-ready` issue (approach, ADR needed or not, risks) and at the task level on each child issue (files, tests, standards). Task-level guidance may link to the feature-level comment.
-*Why:* this is what the Tech Lead does today. Open question A in the README of this folder asks the owner to confirm it.
+**R3. Two levels of tech review.** The Tech Lead reviews at the feature level on the `amigos-ready` issue (approach, ADR needed or not, risks) and at the task level on each child issue (files, tests, standards). Task-level guidance may link to the feature-level comment. Each guidance comment has a `Level: feature` or `Level: task` line.
+*Why:* this is what the Tech Lead does today, and its own role card confirms it. Open question A in the README asks the owner to confirm it.
 
 **R4. Hand off in order.** The Scrum Master hands off a sprint's issues in dependency order and priority order (`P0` first). An issue with an open dependency does not get `development` or `design`.
 *Why:* `ready` means no open dependency or decision. The engineer should not have to discover blocked work.

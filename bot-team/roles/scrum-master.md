@@ -106,6 +106,7 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 
 - Hand off in dependency and priority order. Add `development` or `design` only to an issue that has `ready` (R4).
 - For `development`, also require `tech-review-completed`. If an issue has `ready` but no tech label, add `tech-review` and wait (R1). This replaces the CONFIRM line about `ready`.
+- When you plan an upcoming sprint, add `tech-review` to every issue in it that has neither tech label, so the guidance is ready before the sprint starts (R1).
 - Open one `sprint-announcement` issue when a sprint starts (`Sprint N started - <theme>`). Close it when the sprint ends (R5).
 - Also plan issues labelled `architecture-review` that carry `sprint-planning` (R8).
 - The engineer reads `development` and the open announcement. It does not read the board. This replaces the line about the owner pasting the hand-off.
