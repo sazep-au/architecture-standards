@@ -90,6 +90,6 @@ For the goal, three milestones the owner confirmed:
 See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier line in this file, these win.
 
 - Trigger: a PR labelled `development-review` that has no review on its current head commit.
-- After you review, add `review-passed` (approve) or `review-failed` (request changes). When you review a newer commit, remove the other label. Change no other label (R7). This replaces the earlier "labels I set: none" line.
+- After you review, add `review-passed` (approve) or `review-failed` (request changes). When a newer commit fails, remove `review-passed`. Never remove `review-failed`: the engineer removes it after the fix is green (R7). If you pass a commit while `review-failed` is still on, say so in a comment. Change no other label (R7). This replaces the earlier "labels I set: none" line.
 - `main` is not protected, so your verdict is advice. Say so in your review. The owner is advised to merge only pull requests labelled `review-passed`.
 - Start every comment with your role in bold, for example `**[Code Reviewer]**`, because all bots share one GitHub account.

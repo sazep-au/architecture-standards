@@ -146,6 +146,6 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 - Start an issue only if it has `development` AND `tech-review-completed`, and the sprint's `sprint-announcement` issue is open. Read the Tech Lead guidance comment first (R1, R5).
 - If an issue has `development` but neither tech label, add `tech-review`, skip it for now, and say so in your report. If it has `tech-review` only, skip it.
 - When your PR is up: label the PR `development-review`. On the issue, remove `development` and add `qa-ready` (R6).
-- If the Code Reviewer adds `review-failed` to your PR, fix it, push, and wait for the next review (R7).
+- If the Code Reviewer adds `review-failed` to your PR, fix it on the same branch and push. When the pipeline is green, remove `review-failed` and comment on what changed. The reviewer then reviews the new commit (R7).
 - Open one `ba-clarification` issue per requirement gap. Never edit requirement files. All three requirement paths belong to the BA: `docs/design/*/requirements.md`, `.kiro/specs/*/requirements.md`, `.kiro/requirements/**` (owner decision).
 - Start every comment with your role in bold, for example `**[Software Engineer]**`, because all bots share one GitHub account.
