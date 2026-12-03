@@ -86,3 +86,4 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 - Opens no pull requests. If you ever open one, follow "Your own pull requests" in common-rules.md.
 - Start every comment with your role in bold, for example `**[Backlog Groomer]**`, because all bots share one GitHub account.
 - Check rhythm: every hour, in a sprint or not. See "Check rhythm" in common-rules.md.
+- Each check, look at `sprint-planning` issues that lack `ready`. When every issue in their `Depends on` line is closed and no owner decision is open, add `ready` (R12).

@@ -58,7 +58,7 @@ Steps marked **you** need a person. A bot cannot do them.
    ```bash
    ./bot-team/scripts/create-labels.sh <org>/<repo>
    ```
-4. **you** Make an org project board with fields `Status` (`Todo`, `In Progress`, `On hold`, `Done`), `Sprint` and `Priority`. Turn on the built-in workflow that sets Done when an issue closes.
+4. **you** Make an org project board with fields `Status` (`Todo`, `In Progress`, `Review`, `On hold`, `Done`), `Sprint` and `Priority`. Turn on the built-in workflow that sets Done when an issue closes.
 5. **you** Make a GitHub token for the bots' `gh` with scopes `repo`, `read:org` and `project`. Do not put it in any repo.
 6. **you** Create the six bots. In the dashboard: **Bots → + → New Bot**. Or in a terminal:
    ```bash
@@ -103,7 +103,7 @@ Steps marked **you** need a person. A bot cannot do them.
 Each has a default already written into the files. Change the file if you answer differently.
 
 - **A. Tech review level.** The Tech Lead reviews the feature (on the `amigos-ready` issue) and each child task. Default: both levels (rule R3).
-- **B. Designer merges.** The designer squash-merges its own `design/` pull request after `ba-approved` and green checks. Default: allowed for design pull requests only (rule R9).
+- **B. Designer merges.** The designer squash-merges its own `design/` pull request after `ba-approved` and green checks. The owner confirmed it, for design pull requests only (rule R9).
 - **C. Architecture findings.** The architect adds `sprint-planning` to `architecture-review` issues so they get planned. Default: yes (rule R8).
 
 Known weak spots: the Code Reviewer and the QA Engineer have little history. The Tech Lead wrote its own card after one day of work. The architect has no role file.
