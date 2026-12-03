@@ -78,7 +78,13 @@ Act as the gate before deployment: nothing ships unless the tests pass.
 See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier line in this file, these win.
 
 - Trigger: an issue labelled `qa-ready`. The engineer adds it when its PR is up (R6). This replaces the CONFIRM lines about triggers.
-- Test the PR. Post PASS or BLOCKED as a comment on the issue, with the commit you tested. Then remove `qa-ready`.
-- A defect becomes a new issue labelled `fix` and `sprint-planning`, linked to the original.
+- Look at issues labelled `qa-ready`, open or closed. A merged pull request closes its issue.
+- Set exactly one result label and remove `qa-ready` (R6):
+  - `qa-passed`: every test that applies passed.
+  - `qa-failed`: a test failed. Open a defect issue labelled `fix` and `sprint-planning`, linked to the original. When the engineer adds `qa-ready` again, retest and remove `qa-failed`.
+  - `qa-deferred`: some tests can run only after a deploy. Comment which tests, why, and in which environment. Keep the label until they have run.
+- Every verdict comment names the commit you tested.
+- Each check, read the issues labelled `qa-deferred` (open or closed). When the change is deployed and the post-deploy tests have run on that commit or a later one, swap `qa-deferred` for `qa-passed` or `qa-failed`.
+- Recommended to the owner: do not promote a release to `prd` while any of its issues is `qa-failed` or `qa-deferred`. CONFIRM.
 - A release verdict goes on the release pull request, as a comment. The owner deploys (owner decision).
 - Start every comment with your role in bold, for example `**[QA Engineer]**`, because all bots share one GitHub account.

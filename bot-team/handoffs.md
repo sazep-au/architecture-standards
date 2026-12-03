@@ -28,7 +28,7 @@ PO -> BA ----------------------------------------------> amigos-ready + tech-rev
                                        issue: qa-ready                       |
                                           |         |                       BA: ba-approved / ba-changes-requested
                                   Code Reviewer   QA Engineer
-                              review-passed / failed   PASS or BLOCKED
+                              review-passed / failed   qa-passed / failed / deferred
                                           |
                                     owner merges
 ```
@@ -54,7 +54,10 @@ Side paths: the engineer opens `ba-clarification` for a requirement gap (the BA 
 | `sprint-announcement` | issue | Scrum Master | engineer, designer | Scrum Master closes the issue when the sprint ends |
 | `development-review` | PR | engineer | code reviewer | nobody |
 | `review-passed`, `review-failed` | PR | code reviewer | owner | reviewer, when it re-reviews a newer commit |
-| `qa-ready` | issue | engineer | QA engineer | QA engineer, when it posts its verdict |
+| `qa-ready` | issue | engineer (again after a fix) | QA engineer | QA engineer, when it sets a result label |
+| `qa-passed` | issue | QA engineer | owner | QA engineer, if the issue is retested |
+| `qa-failed` | issue | QA engineer | engineer (fixes, then adds `qa-ready`) | QA engineer, when it retests |
+| `qa-deferred` | issue | QA engineer | QA engineer (after the deploy) | QA engineer, when it swaps in `qa-passed` or `qa-failed` |
 | `ba-clarification` | issue | engineer (or tech lead) | BA | BA closes the issue |
 | `architecture-review` | issue | architect | Scrum Master (via `sprint-planning`) | closes with the fix |
 | `P0`, `P1`, `P2`, `backend`, `frontend`, `infra`, `feature`, `fix`, `security` | issue | groomer | all | nobody |
@@ -80,8 +83,19 @@ These came from a review of the live board. Each has the reason.
 **R5. The sprint gate.** The Scrum Master opens one issue labelled `sprint-announcement` when a sprint starts (title: `Sprint N started - <theme>`). It closes the issue when the sprint ends. The engineer and designer take `development` and `design` cards only while an announcement is open.
 *Why:* the label exists and bots use it, but no role file named it.
 
-**R6. QA has a trigger.** The QA engineer works issues labelled `qa-ready`. It tests, posts PASS or BLOCKED with the commit it tested, and removes `qa-ready`. A defect becomes a new issue labelled `fix` and `sprint-planning`, linked to the original.
-*Why:* the engineer adds `qa-ready`, but the QA role file named no trigger.
+**R6. QA labels every verdict.** The QA engineer works issues labelled `qa-ready`, open or closed (a merged pull request closes its issue). For each one it sets exactly one result label and removes `qa-ready`:
+
+- `qa-passed`: every test that applies has passed.
+- `qa-failed`: a test failed. QA opens a defect issue labelled `fix` and `sprint-planning`, linked to the original. When the engineer fixes it, the engineer adds `qa-ready` again, and QA removes `qa-failed` when it retests.
+- `qa-deferred`: some tests can run only after a deploy. QA comments which tests, why, and in which environment they will run. It keeps `qa-deferred` until they have run.
+
+Every verdict comment names the commit that was tested. Only one of the three result labels is on an issue at a time.
+
+Each check, QA also reads the issues labelled `qa-deferred`, open or closed. Once the change is deployed and the post-deploy tests have run on that commit or a later one, QA swaps `qa-deferred` for `qa-passed` or `qa-failed`.
+
+Recommended: the owner does not promote a release to `prd` while any of its issues is `qa-failed` or `qa-deferred`. CONFIRM.
+
+*Why:* a verdict inside a comment is hard to count and filter. Labels show the owner the test state on the board. `qa-deferred` is needed because some tests, such as post-deploy API tests, cannot run before a deploy.
 
 **R7. The reviewer labels its verdict.** On approve, the code reviewer adds `review-passed`. On request-changes it adds `review-failed`. When it reviews a newer commit it removes the other label. It changes no other label.
 *Why:* the labels exist, but the reviewer role file said "no labels". Only two pull requests carry them, while nine pull requests with `development-review` were merged. The owner can see at a glance which merged PRs had a review.
