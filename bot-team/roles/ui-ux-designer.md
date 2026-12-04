@@ -147,3 +147,4 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 - Every `Plan fix` issue you open with `sprint-planning` carries a `Depends on:` line, `none` if nothing blocks it (R12).
 - Your check may be a script schedule with no model turn. It reports news once ("Check rhythm" in common-rules.md).
 - Mark every issue and pull request you open ("Who opened it" in common-rules.md): the label `by:ui-ux-designer` and a last line `Opened by: **[UI/UX Designer]**`.
+- Link your work to its issue ("Link your work to its issue" in common-rules.md): branch `design/<issue>-<slug>`, and `Closes #<design issue or design-defect issue>` in the pull request body.

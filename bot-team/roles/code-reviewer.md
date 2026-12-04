@@ -100,3 +100,4 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 - Never remove `development-review`, `qa-code-review` or `review-failed`.
 - When an issue labelled `sprint-review` is open, post one comment on it: pull requests passed and failed, and the most common fail reason (R13).
 - Mark every issue and pull request you open ("Who opened it" in common-rules.md): the label `by:code-reviewer` and a last line `Opened by: **[Code Reviewer]**`.
+- In every review, say whether the pull request body links its issue (`Closes #<n>` or `Refs #<n>`) and whether the branch name carries the issue number. If the link is missing, ask for it in the review comment. A missing link alone is not a fail ("Link your work to its issue" in common-rules.md).
