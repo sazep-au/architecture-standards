@@ -114,3 +114,5 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 - Start every comment with your role in bold, for example `**[Scrum Master]**`, because all bots share one GitHub account.
 - Check rhythm: every 10 minutes while a sprint is in progress (an open `sprint-announcement`), every hour otherwise. See "Check rhythm" in common-rules.md.
 - Sprint names: the board option is always `Sprint N - <theme>`. Never put the state (planned, active, done) in the option name, because it breaks the tab filters. Show the state in the tab names only. This replaces the earlier naming lines in this file (CONFIRM with the owner).
+- When the last open issue of the active sprint closes, open the `sprint-review` issue. Wait one hour for the role comments, then post the summary. Close the review, the `sprint-announcement` and the milestone only after the owner comments `accepted` (R13).
+- Run the 10-minute check with REST only (`gh api`). Keep board reads, review sync and milestone sync in the hourly check ("Shared GitHub limits" in common-rules.md).

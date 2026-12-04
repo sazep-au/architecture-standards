@@ -28,6 +28,7 @@ labels=(
   "qa-deferred|FBCA04|QA: some tests can run only after a deploy"
   "qa-code-review|1D76DB|QA test pull request: ready for code review"
   "sprint-announcement|EDEDED|Sprint started or closed. Open means the sprint is active"
+  "sprint-review|C5DEF5|Sprint review: each role comments once, the owner accepts"
   "review-passed|0E8A16|Passed architecture and coding standards review"
   "review-failed|B60205|Failed architecture and coding standards review"
   "architecture-review|5319E7|Found by architecture review"

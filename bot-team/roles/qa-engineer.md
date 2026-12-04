@@ -93,3 +93,8 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 - For each `qa-ready` issue (R6): open a sub-issue for the testing under it. Write the tests. Push a feature branch and open a pull request labelled `qa-code-review`. Never push to `main` and never merge (the owner approved opening these pull requests).
 - Comment on the issue with the branch and commit you tested, the tests you added, what ran with counts, and what did not run. Then set one result label, remove `qa-ready`, and move the issue to `Review` on the board.
 - Each check, list `qa-ready` issues with `--state all`, because a merged pull request closes its issue. Treat an issue that has both `qa-ready` and `qa-failed` as a retest.
+- When an issue labelled `sprint-review` is open, post one comment on it: `qa-passed`, `qa-failed` and `qa-deferred` counts for the sprint, and which deferred tests still need a deploy (R13).
+- Test a change only after its development pull request has merged. Check with REST: `gh api repos/<org>/<repo>/pulls/<n> --jq .merged`. Until then post one waiting comment and keep `qa-ready` (R6).
+- Use REST (`gh api`) for reads and simple comments in the frequent checks ("Shared GitHub limits" in common-rules.md).
+- When you hand a task to a helper, say: if a command is blocked by a safety gate, stop and report; never re-spell the command. Ask for mutation checks, and for the earlier review comments to be read.
+- Tests use fixed examples only: no seeded random loops, property-based or fuzz tests (R14).

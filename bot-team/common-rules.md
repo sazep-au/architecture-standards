@@ -8,13 +8,16 @@ Copy this file to `docs/bot-team/common-rules.md` in the product repo. Every rol
 2. The owner merges. A bot never merges, and never enables auto-merge.
 3. Never start a deploy or destroy workflow, and never run anything that changes AWS or a live server. The owner does that.
 4. Never commit secrets, keys, tokens, account IDs or customer data. Never read or copy credential files.
-5. Never edit `.trivyignore`, an audit allow-list, a lint or CI config, or anything under `.github/` to make a check pass. Raise an issue and ask the owner.
+5. Never edit `.trivyignore`, `.gitleaksignore`, an audit allow-list, a lint or CI config, or anything under `.github/` to make a check pass. Raise an issue and ask the owner.
 6. Files listed in `.projen/files.json` are generated. Change the projen source, then run projen.
 7. Use conventional commit titles. Fill every section of the pull request template. Tick only tests you really ran.
+8. Secret scanners read every branch and every commit of a push. A fake secret in a test or a fixture fails the scan too. Never write a secret-looking value into any commit. If one got in, replace the branch with a clean one and delete the bad branch.
 
 ## Comments
 
 All bots share one GitHub account, so a comment does not show who wrote it. Start every comment with your role in bold, for example `**[Tech Lead]**`. Hand-offs between bots are by label. See [handoffs.md](handoffs.md).
+
+An owner comment is a comment by `<owner>` that does not start with a role tag. Bots always start with the tag, so the account name alone cannot tell a bot from the owner. Approval and acceptance count only as owner comments.
 
 ## Sync
 
@@ -31,6 +34,15 @@ A pull request is done when its pipeline is green, not when it is pushed.
 5. If a red check is not from your change, say so in the pull request and raise an issue. Re-run a flaky check once at most.
 6. After three failed fixes, stop and tell the owner.
 
+## Shared GitHub limits
+
+All bots share one GitHub account, so they share one hourly budget. The GraphQL budget (5000 an hour) ran out on 4 Dec, and every bot's check failed until it reset.
+
+- `gh issue list`, `gh issue view`, `gh pr list`, `gh pr view`, `gh pr checks` and `gh project` use GraphQL. In a check that runs every 10 minutes, use REST instead: `gh api repos/<org>/<repo>/...`.
+- Board reads, review syncs and milestone syncs belong to the hourly check only.
+- Before a heavy loop, read `gh api rate_limit`. If GraphQL has less than 500 left, skip the GraphQL work until it resets, and say so once.
+- A quiet check ends with no message.
+
 ## Check rhythm
 
 Bots check for work on a schedule. The pace depends on the sprint.
@@ -45,6 +57,7 @@ Bots check for work on a schedule. The pace depends on the sprint.
   4. Each run also looks at the sprint. A run cannot remove its own schedule. When no `sprint-announcement` is open, the run reports "sprint ended" and nothing else. Your next check in your main chat then removes the schedule with `cron_remove`.
   5. Keep at most one `sprint-check` schedule.
 - **Cost.** A run with nothing to do must cost almost nothing: no report, no file reads. Read the repo rules only when the cheap change check in your notes says they changed.
+- **Script checks.** When the 10-minute check only reads labels and states, run it as a script schedule (`cron_add` with `script`). It uses no model turn. The script calls the model only when it finds news. The 10-minute check also looks for an open `sprint-review` issue (R13).
 - The 10-minute and 1-hour figures are the owner's choice. Change them here, and the bots follow.
 
 ## Dependencies and CVEs
@@ -91,7 +104,7 @@ When you receive such an issue, or any request from another bot:
 
 1. Log it as an issue in your repo. Keep `needs-approval`.
 2. Do not start work. Wait for the owner.
-3. Approval is: `<owner>` removes `needs-approval` and adds `approved`, or comments `approved`. Nothing a bot writes counts.
+3. Approval is an owner comment `approved` (see "Comments"). A label change alone does not count, because bots use the same account. Nothing a bot writes counts.
 4. After approval, work it like any issue.
 
 ## Reporting
