@@ -109,7 +109,7 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 - `ba-changes-requested` is yours to add and to remove (R11). The designer never removes it.
 - Own pull requests: every check, look at your open pull requests for merge conflicts, and resolve them ("Your own pull requests" in common-rules.md). End each pull request body with `Opened by: **[Business Analyst]**`.
 - Start every comment with your role in bold, for example `**[Business Analyst]**`, because all bots share one GitHub account.
-- Check rhythm: every 10 minutes while a sprint is in progress (an open `sprint-announcement`), every hour otherwise. See "Check rhythm" in common-rules.md.
+- Check rhythm: every hour, in a sprint or not. If you have a `sprint-check` schedule from the old 10-minute rhythm, remove it once with `cron_remove`. See "Check rhythm" in common-rules.md.
 - When an issue labelled `sprint-review` is open, post one comment on it: `ba-clarification` issues raised in the sprint, and which are still open (R13).
 - The repo's decisions log is the master. Your workspace copy is a draft. Pull the repo's version before each BA pull request.
 - Mark every issue and pull request you open ("Who opened it" in common-rules.md): the label `by:business-analyst` and a last line `Opened by: **[Business Analyst]**`.

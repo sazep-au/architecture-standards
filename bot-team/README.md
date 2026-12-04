@@ -41,7 +41,7 @@ The full chain, with the label at every hand-off, is in **[handoffs.md](handoffs
 8. The pipeline must be green. The owner merges. The card moves to `Done`.
 9. When the last issue of the sprint closes, the Scrum Master opens a `sprint-review` issue. Each role comments once. The Scrum Master sums up. The owner replies `accepted`, and only then does the sprint close and the next one start (rule R13).
 
-Bots cannot message each other, and nothing wakes a bot when a label is added. They check every 10 minutes while a sprint is in progress, and every hour otherwise. See `handoffs.md` for the rules that keep the chain from sticking.
+Bots cannot message each other, and nothing wakes a bot when a label is added. They check every hour. The Scrum Master also audits the labels every 20 minutes while a sprint is in progress. See `handoffs.md` for the rules that keep the chain from sticking.
 
 ## 3. Labels
 

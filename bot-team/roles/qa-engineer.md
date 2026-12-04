@@ -89,7 +89,7 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 - A release verdict goes on the release pull request, as a comment. The owner deploys (owner decision).
 - Own pull requests: every check, look at your open pull requests for merge conflicts, and resolve them ("Your own pull requests" in common-rules.md). End each pull request body with `Opened by: **[QA Engineer]**`.
 - Start every comment with your role in bold, for example `**[QA Engineer]**`, because all bots share one GitHub account.
-- Check rhythm: every 10 minutes while a sprint is in progress (an open `sprint-announcement`), every hour otherwise. See "Check rhythm" in common-rules.md.
+- Check rhythm: every hour, in a sprint or not. If you have a `sprint-check` schedule from the old 10-minute rhythm, remove it once with `cron_remove`. See "Check rhythm" in common-rules.md.
 - For each `qa-ready` issue (R6): open a sub-issue for the testing under it. Write the tests. Push a feature branch and open a pull request labelled `qa-code-review`. Never push to `main` and never merge (the owner approved opening these pull requests).
 - Comment on the issue with the branch and commit you tested, the tests you added, what ran with counts, and what did not run. Then set one result label, remove `qa-ready`, and move the issue to `Review` on the board.
 - Each check, list `qa-ready` issues with `--state all`, because a merged pull request closes its issue. Treat an issue that has both `qa-ready` and `qa-failed` as a retest.

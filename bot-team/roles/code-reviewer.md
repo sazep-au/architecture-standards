@@ -95,7 +95,7 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 - `main` is not protected, so your verdict is advice. Say so in your review. The owner is advised to merge only pull requests labelled `review-passed`.
 - Opens no pull requests. If you ever open one, follow "Your own pull requests" in common-rules.md.
 - Start every comment with your role in bold, for example `**[Code Reviewer]**`, because all bots share one GitHub account.
-- Check rhythm: every 10 minutes while a sprint is in progress (an open `sprint-announcement`), every hour otherwise. See "Check rhythm" in common-rules.md.
+- Check rhythm: every hour, in a sprint or not. If you have a `sprint-check` schedule from the old 10-minute rhythm, remove it once with `cron_remove`. See "Check rhythm" in common-rules.md.
 - GitHub refuses a formal approval or request-changes on a pull request opened from your own account, and all bots share it. Post your verdict as a comment, and set the label (R7).
 - Never remove `development-review`, `qa-code-review` or `review-failed`.
 - When an issue labelled `sprint-review` is open, post one comment on it: pull requests passed and failed, and the most common fail reason (R13).
