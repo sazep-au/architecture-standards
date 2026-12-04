@@ -88,3 +88,5 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 - Check rhythm: every hour, in a sprint or not. See "Check rhythm" in common-rules.md.
 - Each check, look at `sprint-planning` issues that lack `ready`. When every issue in their `Depends on` line is closed and no owner decision is open, add `ready` (R12).
 - `ready` means nothing blocks the issue when you groom it, and R12 keeps that true. It does not mean the issue is in a sprint. The Scrum Master decides that, with `development` or `design`.
+- When an issue labelled `sprint-review` is open, post one comment on it: how many `sprint-planning` issues are `ready` for the next planned sprint (R13).
+- If a `sprint-planning` issue has no `Depends on:` line (a designer's `Plan fix` issue, for example), comment asking the opener to add one. Do not add `ready` until it exists (R12).
