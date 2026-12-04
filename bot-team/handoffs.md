@@ -48,7 +48,7 @@ Side paths: the engineer opens `ba-clarification` for a requirement gap (the BA 
 | `tech-review` | issue | BA (with `amigos-ready`), Scrum Master, engineer, owner | Tech Lead | Tech Lead, when it adds `tech-review-completed` |
 | `tech-review-completed` | issue | Tech Lead | engineer (start gate), Scrum Master (hand-off gate) | nobody |
 | `sprint-planning` | issue | groomer (or designer or architect, see R8) | Scrum Master | Scrum Master, at hand-off |
-| `ready` | issue | groomer | Scrum Master (hand-off gate) | nobody |
+| `ready` | issue | groomer (when it grooms, and again when the last dependency closes, R12) | Scrum Master (hand-off gate) | nobody |
 | `development` | issue | Scrum Master | engineer | engineer, when its PR is up |
 | `design` | issue | Scrum Master | designer | designer, when its PR is up |
 | `sprint-announcement` | issue | Scrum Master | engineer, designer | Scrum Master closes the issue when the sprint ends |
@@ -59,6 +59,7 @@ Side paths: the engineer opens `ba-clarification` for a requirement gap (the BA 
 | `qa-passed` | issue | QA engineer | owner | QA engineer, if the issue is retested |
 | `qa-failed` | issue | QA engineer | engineer (fixes, then adds `qa-ready`) | QA engineer, when it retests |
 | `qa-deferred` | issue | QA engineer | QA engineer (after the deploy) | QA engineer, when it swaps in `qa-passed` or `qa-failed` |
+| `qa-code-review` | PR | QA engineer (on its test pull request) | code reviewer | nobody |
 | `ba-clarification` | issue | engineer (or tech lead) | BA | BA closes the issue |
 | `architecture-review` | issue | architect | Scrum Master (via `sprint-planning`) | closes with the fix |
 | `P0`, `P1`, `P2`, `backend`, `frontend`, `infra`, `feature`, `fix`, `security` | issue | groomer | all | nobody |
@@ -98,15 +99,18 @@ Recommended: the owner does not promote a release to `prd` while any of its issu
 
 *Why:* a verdict inside a comment is hard to count and filter. Labels show the owner the test state on the board. `qa-deferred` is needed because some tests, such as post-deploy API tests, cannot run before a deploy.
 
-**R7. The reviewer labels its verdict. The engineer clears a failure it has fixed.** On approve, the code reviewer adds `review-passed`. On request-changes it adds `review-failed`. When a newer commit fails review, the reviewer removes `review-passed`. The reviewer never removes `review-failed`. The engineer removes it, after it has pushed the fix on the same branch and the pipeline is green, and comments on what changed. The reviewer then reviews the new commit. If the reviewer passes a commit while `review-failed` is still on, it says so in a comment and the engineer removes the label. The reviewer changes no other label. The reviewer also watches the pull requests it has marked `review-failed`: each check, it re-reviews any such pull request that has a commit newer than its last review, whether or not the engineer has removed the label yet.
+**R7. The reviewer labels its verdict. The engineer clears a failure it has fixed.** On a pass, the code reviewer adds `review-passed`. On a fail it adds `review-failed`. GitHub refuses a formal approval or request-changes on a pull request opened from the same account (all bots share one), so the reviewer posts its verdict as a comment and sets the label. It reviews pull requests labelled `development-review` and the QA engineer's test pull requests labelled `qa-code-review`. When a newer commit fails review, the reviewer removes `review-passed`. The reviewer never removes `review-failed`. The engineer removes it, after it has pushed the fix on the same branch and the pipeline is green, and comments on what changed. The reviewer then reviews the new commit. If the reviewer passes a commit while `review-failed` is still on, it says so in a comment and the engineer removes the label. The reviewer changes no other label. The reviewer also watches the pull requests it has marked `review-failed`: each check, it re-reviews any such pull request that has a commit newer than its last review, whether or not the engineer has removed the label yet.
 *Why:* the labels exist, but the reviewer role file said "no labels". Only two pull requests carry them, while nine pull requests with `development-review` were merged. The owner can see at a glance which merged PRs had a review. The engineer clears `review-failed` because it is the one who knows the fix is done (the engineer's own card said so; the first version of this file had the reviewer clear it, which clashed).
 
 **R8. Architecture findings get planned.** The architect adds `sprint-planning` to every `architecture-review` issue, so the Scrum Master plans it. The groomer adds `ready` and a priority when no decision is open.
 *Why:* 3 of the 4 open `architecture-review` issues had `ready` but no `sprint-planning`, so nobody would ever plan them.
 
-**R9. The designer merges design pull requests (pending the owner).** The designer's role file says it squash-merges its own `design/` pull request once `ba-approved` is on, checks are green, and `ba-changes-requested` is off. This is an exception to "a bot never merges". It stays only if the owner confirms it (question B).
+**R9. The designer merges design pull requests (owner confirmed).** The designer squash-merges its own `design/` pull request once `ba-approved` is on, checks are green, and `ba-changes-requested` is off. This is an exception to "a bot never merges". The owner confirmed it in a direct instruction to the designer, for design pull requests only.
 
 **R10. Answered means closed.** The BA closes a `ba-clarification` issue when its answer is on the issue and any spec change is merged.
 *Why:* 18 were open and none had ever been closed, the oldest for over a day.
 
 **R11. One owner per label.** Only the "Added by" bot adds a label, and only the "Removed by" bot removes it. A bot that finds a label wrong comments on the issue and tells the owner. It does not fix another bot's label.
+
+**R12. `ready` follows the dependencies.** Each check, the Backlog Groomer looks at the `sprint-planning` issues that lack `ready`. When every issue in an issue's `Depends on` line is closed and no owner decision is open, it adds `ready`.
+*Why:* the Scrum Master hands off only `ready` issues (R4). Four issues were unblocked when their dependency merged, and none got `ready`, because the groomer's rule covered `ready` only at the time of grooming.

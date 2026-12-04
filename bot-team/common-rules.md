@@ -42,12 +42,14 @@ Bots check for work on a schedule. The pace depends on the sprint.
   1. When your hourly check sees an open `sprint-announcement` and you have no `sprint-check` schedule, add one with `cron_add`: every 600 seconds, no persistent session, minimal context, hidden in chat, named `sprint-check`.
   2. Its message names your role file in `docs/bot-team/roles/` and says: run your check now. A minimal-context run may not load your notes, so the message must carry that pointer itself. CONFIRM this on the first run.
   3. Each run looks for your triggers first (the labels in your role file). If there are none, end the run with no message.
-  4. Each run also looks at the sprint. When no `sprint-announcement` is open, remove the schedule with `cron_remove`.
+  4. Each run also looks at the sprint. A run cannot remove its own schedule. When no `sprint-announcement` is open, the run reports "sprint ended" and nothing else. Your next check in your main chat then removes the schedule with `cron_remove`.
   5. Keep at most one `sprint-check` schedule.
 - **Cost.** A run with nothing to do must cost almost nothing: no report, no file reads. Read the repo rules only when the cheap change check in your notes says they changed.
 - The 10-minute and 1-hour figures are the owner's choice. Change them here, and the bots follow.
 
 ## Dependencies and CVEs
+
+The Software Engineer owns this check for the repo. The other bots skip it, unless the owner gives them a repo of their own. A bot that changes no code (the designer, for example) has no dependencies to check.
 
 Check weekly and at the start of each task. Set a schedule so it runs without being asked.
 
