@@ -27,6 +27,8 @@ labels=(
   "qa-failed|B60205|QA: a test failed; a defect issue is open"
   "qa-deferred|FBCA04|QA: some tests can run only after a deploy"
   "qa-code-review|1D76DB|QA test pull request: ready for code review"
+  "deployment|5319E7|Deploy a sprint to an environment. Assigned to the owner"
+  "deployed|0E8A16|The owner has deployed. QA can run the deferred tests"
   "sprint-announcement|EDEDED|Sprint started or closed. Open means the sprint is active"
   "sprint-review|C5DEF5|Sprint review: each role comments once, the owner accepts"
   "by:software-engineer|BFDADC|Opened by the Software Engineer bot"

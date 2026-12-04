@@ -55,6 +55,8 @@ Sprint end: the Scrum Master opens `sprint-review`. Each role comments once. The
 | `design` | issue | Scrum Master | designer | designer, when its PR is up |
 | `sprint-announcement` | issue | Scrum Master | engineer, designer | Scrum Master closes the issue when the owner accepts the sprint review (R13) |
 | `sprint-review` | issue | Scrum Master | every role bot (one comment each), then the owner | Scrum Master closes the issue after the owner accepts (R13) |
+| `deployment` | issue | Scrum Master, when the sprint's last `development` card has merged (R16) | owner (deploys), engineer (deploy notes), QA (runs the deferred tests) | Scrum Master closes the issue after QA's summary |
+| `deployed` | issue | the owner only, after the deploy (R16) | QA engineer | nobody |
 | `by:<role>` | issue, PR | the bot that opened it, on creation ("Who opened it" in common-rules.md) | everyone, to see who opened it | nobody |
 | `development-review` | PR | engineer | code reviewer | nobody |
 | `review-passed` | PR | code reviewer | owner | code reviewer, when a newer commit fails review |
@@ -62,7 +64,7 @@ Sprint end: the Scrum Master opens `sprint-review`. Each role comments once. The
 | `qa-ready` | issue | engineer (code-only card, when its PR is up, and again after a fix); backlog groomer (test-only and code-and-test cards, at grooming, R15) | QA engineer | QA engineer, when it sets a result label |
 | `qa-passed` | issue | QA engineer | owner | QA engineer, if the issue is retested |
 | `qa-failed` | issue | QA engineer | engineer (fixes, then adds `qa-ready`) | QA engineer, when it retests |
-| `qa-deferred` | issue | QA engineer | QA engineer (after the deploy) | QA engineer, when it swaps in `qa-passed` or `qa-failed` |
+| `qa-deferred` | issue | QA engineer | QA engineer (after `deployed`, R16) | QA engineer, when it swaps in `qa-passed` or `qa-failed` |
 | `qa-code-review` | PR | QA engineer (on its test pull request) | code reviewer | nobody |
 | `ba-clarification` | issue | engineer (or tech lead) | BA | BA closes the issue |
 | `architecture-review` | issue | architect | Scrum Master (via `sprint-planning`) | closes with the fix |
@@ -114,7 +116,7 @@ These came from a review of the live board. Each has the reason.
 
 Every verdict comment names the commit that was tested. Only one of the three result labels is on an issue at a time.
 
-Each check, QA also reads the issues labelled `qa-deferred`, open or closed. Once the change is deployed and the post-deploy tests have run on that commit or a later one, QA swaps `qa-deferred` for `qa-passed` or `qa-failed`.
+A `qa-deferred` card is settled through the sprint's `deployment` issue (R16).
 
 Recommended: the owner does not promote a release to `prd` while any of its issues is `qa-failed` or `qa-deferred`. CONFIRM.
 
@@ -137,7 +139,7 @@ Recommended: the owner does not promote a release to `prd` while any of its issu
 A `sprint-planning` issue opened by the designer or the architect (a `Plan fix` issue, for example) carries a `Depends on:` line, `none` if nothing blocks it. If it has none, the groomer comments asking the opener to add one, and does not add `ready` until the line exists. Four such issues had no line, so R12 skipped them.
 *Why:* `ready` tells everyone which groomed issues nothing blocks. Four issues were unblocked when their dependency merged, and none got `ready`, because the groomer's rule covered `ready` only at the time of grooming.
 
-**R13. The sprint review.** When the last open issue of the active sprint closes, or the owner moves the rest out, the Scrum Master opens one issue labelled `sprint-review`. Title: `Sprint N review - <theme>`. Milestone: the sprint's milestone. The body lists what was planned, done, moved out and still open, with the pull request for each done issue.
+**R13. The sprint review.** When the last open issue of the active sprint closes (the `deployment` issue is one of them, R16), or the owner moves the rest out, the Scrum Master opens one issue labelled `sprint-review`. Title: `Sprint N review - <theme>`. Milestone: the sprint's milestone. The body lists what was planned, done, moved out and still open, with the pull request for each done issue.
 
 The `sprint-announcement` stays open during the review, so the Scrum Master keeps its 20-minute audit. Each role bot that sees an open `sprint-review` issue on its hourly check posts **one** comment on it, starting with its role in bold. It answers only for its own role:
 
@@ -204,3 +206,16 @@ How QA starts a card that has `qa-ready`:
 The engineer never starts a card without `development`, so it never picks up a test-only card. It never edits the QA-owned suites.
 
 *Why:* test cards, such as updates to an API test suite, sat in `sprint-planning` with no way to reach QA. A test card that carried `development` was skipped by the engineer and left for QA to pick up. The groomer knows the kind of work when it writes the card.
+
+**R16. Deferred tests and the deployment issue.** Some tests can run only after a deploy. QA labels those cards `qa-deferred` (R6). The owner does the deploy, so the deploy gets its own card, assigned to the owner.
+
+1. **Open it.** When the last `development` card of a sprint has merged (no open card of the sprint still carries `development`), the Scrum Master opens one issue. Title: `Sprint N deploy to <env> - <theme>`. Label: `deployment`. Milestone: the sprint's. Assignee: the owner. The body lists the sprint's merged pull requests, the `qa-deferred` cards that wait on this deploy, and the post-deploy test workflows that will run. The Scrum Master tells the owner in one line in its chat. If nothing in the sprint needs a deploy, it says `No deploy needed` on the `sprint-announcement` and opens none. The owner may ask for the issue earlier. A later deploy of the same sprint gets a new issue.
+2. **Deploy notes.** The Software Engineer posts one comment on it within one hour: the deploy order (from `docs/deployment-guide.md`) and any manual step, such as a data reset.
+3. **Deploy.** The owner deploys, then adds the label `deployed` to the issue. Only the owner adds `deployed`. All bots share the owner's account, so a label from the owner and from a bot look the same. A bot never adds it (R11), and QA checks the deploy itself (next step), so a wrong label cannot produce a false pass.
+4. **QA runs the deferred cards.** When a `deployment` issue has `deployed`, QA takes each `qa-deferred` card whose merge commit is in the deployed commit. The deployed commit is the `head_sha` of the post-deploy test run. QA checks it with REST: `gh api repos/<org>/<repo>/compare/<merge-commit>...<head_sha> --jq .status` says `ahead` or `identical`. The post-deploy API test workflows (`04-...-test-*-api`) start by themselves after a deploy, so QA reads their results. For each card QA sets `qa-passed` or `qa-failed` and removes `qa-deferred`, and its comment names the deployed commit and the run (R6). A failed card gets a defect issue (R6). A card whose merge is not in the deployed commit stays `qa-deferred`, with one comment saying so. If `deployed` is on and no post-deploy run exists, QA says so on the deployment issue and asks the owner to start the test workflow. QA never starts a deploy or destroy workflow.
+5. **Summary and close.** QA posts one summary comment on the deployment issue: how many cards passed, failed and are still deferred, with the run links. The Scrum Master then closes the deployment issue.
+6. **The sprint review.** The deployment issue has the sprint's milestone, so it counts as an open issue of the sprint. R13 starts only after it is closed. The review's "Deployed and tested" part comes from QA's summary.
+
+*Why:* seven `qa-deferred` cards waited on a deploy with nothing to say when it had happened, and the owner had no card to find the deploy work. The deployment issue is the card. The `deployed` label is the signal. QA's commit check is the safety.
+
+*Environments:* the title names the environment. `dev` first. A deploy to `prd` follows the same steps, and QA reads its smoke tests.
