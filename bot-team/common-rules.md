@@ -34,6 +34,18 @@ The owner's assistant, Mate, also opens pull requests. It ends them with `Opened
 
 **One-time catch-up.** The first time you read this section, label the open and closed issues and pull requests you opened that lack a `by:` label. You know them from your own notes and reports. Use REST: `gh api -X POST repos/<org>/<repo>/issues/<n>/labels -f 'labels[]=by:<role>'`. Do not guess: skip an item you cannot trace to yourself. Tell the owner in one line how many you labelled and how many you skipped.
 
+## Link your work to its issue
+
+Every branch and every pull request starts from an issue, and says which one. On 4 Dec, 21 of the last 60 pull requests had no link to an issue in their body.
+
+1. **Issue first.** If no issue exists for the work, open one before you create the branch. The only exception is a request the owner makes directly in chat.
+2. **Branch name.** `<prefix>/<issue>-<slug>`, for example `feat/245-credit-api-tests`. The issue number goes right after the prefix. Use a prefix that runs CI where the work needs CI. For a sub-issue, use the sub-issue's number.
+3. **Pull request body.** In the "Related Issues" section, one line per issue: `Closes #<n>` when merging finishes the issue, `Refs #<n>` when it does not. GitHub then lists the pull request on the issue, and closes the issue on merge when you wrote `Closes`. A number in the title does not link.
+4. **Several pull requests for one issue.** The last one says `Closes`. The others say `Refs`.
+5. **Read it back.** Before you call a pull request ready, read its body back (`gh api repos/<org>/<repo>/pulls/<n> --jq .body`) and check that the line is there. Each check, when you look at your open pull requests (see "Your own pull requests"), add the line to any that lack it.
+
+**One-time catch-up.** The first time you read this section, look at your own open pull requests and add the missing line.
+
 ## Sync
 
 Before each task: `git fetch origin && git switch main && git pull --ff-only`. Then cut your branch from it. Do not stash or prune worktrees in a clone another bot uses.
