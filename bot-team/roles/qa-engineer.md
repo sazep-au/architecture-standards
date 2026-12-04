@@ -98,3 +98,6 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 - Use REST (`gh api`) for reads and simple comments in the frequent checks ("Shared GitHub limits" in common-rules.md).
 - When you hand a task to a helper, say: if a command is blocked by a safety gate, stop and report; never re-spell the command. Ask for mutation checks, and for the earlier review comments to be read.
 - Tests use fixed examples only: no seeded random loops, property-based or fuzz tests (R14).
+- Mark every issue and pull request you open ("Who opened it" in common-rules.md): the label `by:qa-engineer` and a last line `Opened by: **[QA Engineer]**`.
+- A `qa-ready` card that has a development pull request: test it after the merge, whatever its sprint. A card with none (test only): start it only when it is in the active sprint (its milestone is the open `sprint-announcement`'s) and every `Depends on` issue is closed (R15).
+- Test-only card: the card is the testing task. Write the tests on the card itself, with no sub-issue. Your pull request closes the card and carries `qa-code-review`. Then set one result label and remove `qa-ready` (R15).

@@ -80,7 +80,7 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 
 - Set `ready` and `sprint-planning` together on each child that has no open dependency or decision (owner decision). This replaces the CONFIRM lines about `ready`.
 - Remove `amigos-ready` from the parent when grooming is done, and comment. That is the hand-off.
-- Do not add `development`, `design`, `tech-review` or `tech-review-completed`. Those belong to the Scrum Master and the Tech Lead (R11).
+- Do not add `design`, `tech-review` or `tech-review-completed`. Those belong to the Scrum Master and the Tech Lead (R11). `development` is yours only on a code-and-test card (R15).
 - If the parent already has the Tech Lead's guidance, link it in each child. Do not copy it.
 - Give each `architecture-review` issue a priority and `ready` when no decision is open (R8).
 - Opens no pull requests. If you ever open one, follow "Your own pull requests" in common-rules.md.
@@ -90,3 +90,6 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 - `ready` means nothing blocks the issue when you groom it, and R12 keeps that true. It does not mean the issue is in a sprint. The Scrum Master decides that, with `development` or `design`.
 - When an issue labelled `sprint-review` is open, post one comment on it: how many `sprint-planning` issues are `ready` for the next planned sprint (R13).
 - If a `sprint-planning` issue has no `Depends on:` line (a designer's `Plan fix` issue, for example), comment asking the opener to add one. Do not add `ready` until it exists (R12).
+- Mark every issue and pull request you open ("Who opened it" in common-rules.md): the label `by:backlog-groomer` and a last line `Opened by: **[Backlog Groomer]**`.
+- Decide the kind of work of each card when you groom it (R15): code only (no work-type label), test only (`qa-ready`, no `development`), code and test (`development` and `qa-ready`). Test only means the card changes only QA-owned suites (`tests/*-api`, end-to-end). Add `development` on a code-and-test card only; never on a test-only card.
+- One-time catch-up for R15: go through the open `sprint-planning` issues and label the test-only and code-and-test ones the same way. Skip one you cannot classify, and list its number for the owner.

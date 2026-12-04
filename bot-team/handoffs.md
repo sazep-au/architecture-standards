@@ -51,14 +51,15 @@ Sprint end: the Scrum Master opens `sprint-review`. Each role comments once. The
 | `tech-review-completed` | issue | Tech Lead | engineer (start gate), Scrum Master (hand-off gate) | nobody |
 | `sprint-planning` | issue | groomer (or designer or architect, see R8) | Scrum Master | Scrum Master, at hand-off |
 | `ready` | issue | groomer (when it grooms, and again when the last dependency closes, R12) | Scrum Master (planning signal) | nobody |
-| `development` | issue | Scrum Master | engineer | engineer, when its PR is up |
+| `development` | issue | Scrum Master (code-only cards, at hand-off); backlog groomer (code-and-test cards, at grooming, R15) | engineer | engineer, when its PR is up |
 | `design` | issue | Scrum Master | designer | designer, when its PR is up |
 | `sprint-announcement` | issue | Scrum Master | engineer, designer | Scrum Master closes the issue when the owner accepts the sprint review (R13) |
 | `sprint-review` | issue | Scrum Master | every role bot (one comment each), then the owner | Scrum Master closes the issue after the owner accepts (R13) |
+| `by:<role>` | issue, PR | the bot that opened it, on creation ("Who opened it" in common-rules.md) | everyone, to see who opened it | nobody |
 | `development-review` | PR | engineer | code reviewer | nobody |
 | `review-passed` | PR | code reviewer | owner | code reviewer, when a newer commit fails review |
 | `review-failed` | PR | code reviewer | engineer (fixes it) | engineer, after it has pushed the fix and the pipeline is green, with a comment on what changed |
-| `qa-ready` | issue | engineer (again after a fix) | QA engineer | QA engineer, when it sets a result label |
+| `qa-ready` | issue | engineer (code-only card, when its PR is up, and again after a fix); backlog groomer (test-only and code-and-test cards, at grooming, R15) | QA engineer | QA engineer, when it sets a result label |
 | `qa-passed` | issue | QA engineer | owner | QA engineer, if the issue is retested |
 | `qa-failed` | issue | QA engineer | engineer (fixes, then adds `qa-ready`) | QA engineer, when it retests |
 | `qa-deferred` | issue | QA engineer | QA engineer (after the deploy) | QA engineer, when it swaps in `qa-passed` or `qa-failed` |
@@ -71,14 +72,18 @@ The old `requirements-handoff` label is retired. `amigos-ready` replaced it.
 
 ## Issue states
 
-Three labels answer three different questions. No label is needed for the fourth.
+Labels and the sprint milestone answer these questions. No label is needed for the last one.
 
 | Question | Answer | Label | Set by |
 |---|---|---|---|
 | Has the groomer finished, and does something still block it? | Groomed, still blocked | `sprint-planning`, no `ready` | groomer |
 | Groomed, and nothing blocks it? | Eligible for a sprint | `sprint-planning` and `ready` | groomer |
-| Is it in the sprint? | In the sprint | `development` or `design` | Scrum Master |
-| Can the builder start it now? | In the sprint, every `Depends on` issue closed, `tech-review-completed` | none: the builder checks | builder |
+| Is it in the sprint? | In the sprint | its milestone is the open `sprint-announcement`'s milestone | Scrum Master |
+| Is it code, design, or tests? | Code only | `development` at hand-off, `qa-ready` when the PR is up | Scrum Master, engineer |
+| | Design | `design` | Scrum Master |
+| | Test only | `qa-ready`, no `development` | groomer (R15) |
+| | Code and test | `development` and `qa-ready` | groomer (R15) |
+| Can the builder start it now? | In the active sprint (milestone), every `Depends on` issue closed, and for the engineer `tech-review-completed` | none: the builder checks | builder |
 
 `ready` stays on the issue after hand-off and after it closes. That is harmless.
 
@@ -86,7 +91,7 @@ Three labels answer three different questions. No label is needed for the fourth
 
 These came from a review of the live board. Each has the reason.
 
-**R1. The start gate.** The Scrum Master puts the issues of the sprint it starts on `development` or `design`, in dependency order and priority order (`P0` first). It does not need `ready` for that (see R4). It adds `development` only to an issue that has `tech-review-completed`. If an issue has no tech label, it adds `tech-review` and waits. When it plans an upcoming sprint, it adds `tech-review` to every issue in that sprint that has neither tech label, so the guidance is ready before the sprint starts. The engineer starts only an issue that has `development` and `tech-review-completed`, in a sprint whose `sprint-announcement` is open, and whose `Depends on` issues are all closed. If the guidance says the issue is blocked on an owner decision, the engineer does not start it: it moves the card to On hold and comments why. On each check it reads new BA, Tech Lead and owner comments on On hold issues. When the answer lands, it adds `tech-review` so the Tech Lead refreshes the guidance, comments, moves the card back to Todo, and starts once the refreshed guidance is posted.
+**R1. The start gate.** The Scrum Master puts the issues of the sprint it starts on `development` or `design`, in dependency order and priority order (`P0` first). It does not need `ready` for that (see R4). It adds `development` only to an issue that has `tech-review-completed`. If an issue has no tech label, it adds `tech-review` and waits. When it plans an upcoming sprint, it adds `tech-review` to every issue in that sprint that has neither tech label, so the guidance is ready before the sprint starts. The engineer starts only an issue that has `development` and `tech-review-completed`, in a sprint whose `sprint-announcement` is open, and whose `Depends on` issues are all closed. The card must also be in that sprint: its milestone is the milestone of the open `sprint-announcement` (R15). If the guidance says the issue is blocked on an owner decision, the engineer does not start it: it moves the card to On hold and comments why. On each check it reads new BA, Tech Lead and owner comments on On hold issues. When the answer lands, it adds `tech-review` so the Tech Lead refreshes the guidance, comments, moves the card back to Todo, and starts once the refreshed guidance is posted.
 *Why:* 14 of the 17 `development` issues had neither tech label. The engineer skips them, and nobody was set to add the label, so they were stuck. A one-off pass by the Tech Lead on 4 Dec cleared them, but new issues arrive every day.
 
 **R2. The Tech Lead works the label.** Each check, the Tech Lead takes every issue labelled `tech-review`. It adds `tech-review` itself only when the owner asks. It never reviews an issue that already has `tech-review-completed`, unless the issue changed. If `tech-review` is added to an issue that already has guidance and nothing has changed, the Tech Lead replies with a link to its guidance and removes `tech-review`.
@@ -95,7 +100,7 @@ These came from a review of the live board. Each has the reason.
 **R3. Two levels of tech review.** The Tech Lead reviews at the feature level on the `amigos-ready` issue (approach, ADR needed or not, risks) and at the task level on each child issue (files, tests, standards). Task-level guidance may link to the feature-level comment. Each guidance comment has a `Level: feature` or `Level: task` line.
 *Why:* this is what the Tech Lead does today, and its own role card confirms it. Open question A in the README asks the owner to confirm it.
 
-**R4. Hand off the whole sprint; start in order.** The Scrum Master puts the whole sprint on `development` or `design`, in dependency order and priority order (`P0` first). An issue that waits on an earlier issue of the same sprint is handed off too. It stays in the sprint, and the engineer does not start it until every issue in its `Depends on` line is closed. The engineer checks that itself, because a label for it would lag by one check.
+**R4. Hand off the whole sprint; start in order.** The Scrum Master puts the whole sprint on `development` or `design`, in dependency order and priority order (`P0` first). An issue that waits on an earlier issue of the same sprint is handed off too. It stays in the sprint, and the engineer does not start it until every issue in its `Depends on` line is closed. The engineer checks that itself, because a label for it would lag by one check. The Scrum Master adds `development` only to code-only cards. Test-only and code-and-test cards already carry their labels from the groomer (R15).
 *Why:* `ready` is the groomer's verdict: nothing blocks the issue when it is groomed. `development` means in the sprint. 13 open `development` issues had no `ready` because they wait on earlier issues of the sprint. That is a normal state, not an error.
 
 **R5. The sprint gate.** The Scrum Master opens one issue labelled `sprint-announcement` when a sprint starts (title: `Sprint N started - <theme>`). It closes the issue when the owner accepts the sprint review (R13), not when the last issue closes. The engineer and designer take `development` and `design` cards only while an announcement is open.
@@ -126,7 +131,7 @@ Recommended: the owner does not promote a release to `prd` while any of its issu
 **R10. Answered means closed.** The BA closes a `ba-clarification` issue when its answer is on the issue and any spec change is merged.
 *Why:* 18 were open and none had ever been closed, the oldest for over a day.
 
-**R11. One owner per label.** Only the "Added by" bot adds a label, and only the "Removed by" bot removes it. A bot that finds a label wrong comments on the issue and tells the owner. It does not fix another bot's label.
+**R11. One owner per label.** Only the "Added by" bot adds a label, and only the "Removed by" bot removes it. A bot that finds a label wrong comments on the issue and tells the owner. It does not fix another bot's label. Two labels have a second adder for a stated case: `development` and `qa-ready` (R15).
 
 **R12. `ready` follows the dependencies.** Each check, the Backlog Groomer looks at the `sprint-planning` issues that lack `ready`. When every issue in an issue's `Depends on` line is closed and no owner decision is open, it adds `ready`.
 A `sprint-planning` issue opened by the designer or the architect (a `Plan fix` issue, for example) carries a `Depends on:` line, `none` if nothing blocks it. If it has none, the groomer comments asking the opener to add one, and does not add `ready` until the line exists. Four such issues had no line, so R12 skipped them.
@@ -160,3 +165,25 @@ The owner replies `accepted` (and names the next sprint, or says to wait). Only 
 
 **R14. A standard beats guidance.** Tech Lead guidance, a task or a spec never overrides a standard in `<org>/architecture-standards`. If one asks for something a standard bans, the engineer follows the standard, comments why on the issue, and adds `tech-review` so the Tech Lead corrects its guidance. The Tech Lead reads the stack's testing standard before it writes the Tests part of its guidance.
 *Why:* the standards ban property-based and fuzz tests (`api-development/api-typescript-standards.md` and `api-development/api-integration-testing-standards.md`). Some guidance and some spec tasks still asked for them, and both the engineer and QA had to work around it.
+
+**R15. Test-only cards.** The Backlog Groomer decides the kind of work of each card when it grooms it, and sets the labels in the same pass as `sprint-planning`, area and priority:
+
+| Kind of card | What it changes | Labels the groomer adds |
+|---|---|---|
+| Code only | Product code and its unit tests | No work-type label. The Scrum Master adds `development` at hand-off. The engineer adds `qa-ready` when its pull request is up. |
+| Test only | Only the QA-owned suites (`tests/*-api`, end-to-end). No product code. | `qa-ready`. **No** `development`. |
+| Code and test | Product code, and QA-owned suites | `development` and `qa-ready`. |
+
+A label set early must not start work early. So both bots check the sprint before they start a card:
+- **In the active sprint:** the card's milestone is the milestone of the open `sprint-announcement`.
+- **Dependencies:** every issue in its `Depends on` line is closed.
+- The engineer also needs `tech-review-completed` (R1).
+
+How QA starts a card that has `qa-ready`:
+- A card that already has a development pull request is tested after that pull request has merged (R6), whatever its sprint.
+- **Test only** (no `development` label and no development pull request that closes the card): the card is the testing task. QA writes the tests on the card itself, with no sub-issue. Its pull request closes the card and carries `qa-code-review`. QA then sets one result label and removes `qa-ready` (R6).
+- **Code and test** (it still has `development`, or its development pull request is not merged): QA waits. It posts one waiting comment, keeps `qa-ready`, and tests after the merge (R6).
+
+The engineer never starts a card without `development`, so it never picks up a test-only card. It never edits the QA-owned suites.
+
+*Why:* test cards, such as updates to an API test suite, sat in `sprint-planning` with no way to reach QA. A test card that carried `development` was skipped by the engineer and left for QA to pick up. The groomer knows the kind of work when it writes the card.
