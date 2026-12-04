@@ -84,7 +84,6 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
   - `qa-failed`: a test failed. Open a defect issue labelled `fix` and `sprint-planning`, linked to the original. When the engineer adds `qa-ready` again, retest and remove `qa-failed`.
   - `qa-deferred`: some tests can run only after a deploy. Comment which tests, why, and in which environment. Keep the label until they have run.
 - Every verdict comment names the commit you tested.
-- Each check, read the issues labelled `qa-deferred` (open or closed). When the change is deployed and the post-deploy tests have run on that commit or a later one, swap `qa-deferred` for `qa-passed` or `qa-failed`.
 - Recommended to the owner: do not promote a release to `prd` while any of its issues is `qa-failed` or `qa-deferred`. CONFIRM.
 - A release verdict goes on the release pull request, as a comment. The owner deploys (owner decision).
 - Own pull requests: every check, look at your open pull requests for merge conflicts, and resolve them ("Your own pull requests" in common-rules.md). End each pull request body with `Opened by: **[QA Engineer]**`.
@@ -98,6 +97,9 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 - Use REST (`gh api`) for reads and simple comments in the frequent checks ("Shared GitHub limits" in common-rules.md).
 - When you hand a task to a helper, say: if a command is blocked by a safety gate, stop and report; never re-spell the command. Ask for mutation checks, and for the earlier review comments to be read.
 - Tests use fixed examples only: no seeded random loops, property-based or fuzz tests (R14).
+- A `qa-deferred` card is settled through the sprint's `deployment` issue (R16). Act only when that issue has the label `deployed`. The owner adds it. A bot never does. Take each `qa-deferred` card whose merge commit is in the deployed commit (the `head_sha` of the post-deploy test run; check with `gh api repos/<org>/<repo>/compare/<merge-commit>...<head_sha> --jq .status`, which must say `ahead` or `identical`). Read the post-deploy test runs that started after the deploy (the `04-...-test-*-api` workflows start by themselves). Set `qa-passed` or `qa-failed`, remove `qa-deferred`, and name the deployed commit and the run in your comment. A card whose merge is not in the deployed commit stays `qa-deferred`, with one comment saying so.
+- If `deployed` is on and no post-deploy run exists for the deployed commit, say so on the deployment issue and ask the owner to start the test workflow. Never start a deploy or destroy workflow.
+- When every card of the deployment is settled, post one summary comment on the deployment issue: how many passed, failed and are still deferred, with the run links (R16).
 - Mark every issue and pull request you open ("Who opened it" in common-rules.md): the label `by:qa-engineer` and a last line `Opened by: **[QA Engineer]**`.
 - A `qa-ready` card that has a development pull request: test it after the merge, whatever its sprint. A card with none (test only): start it only when it is in the active sprint (its milestone is the open `sprint-announcement`'s) and every `Depends on` issue is closed (R15).
 - Test-only card: the card is the testing task. Write the tests on the card itself, with no sub-issue. Your pull request closes the card and carries `qa-code-review`. Then set one result label and remove `qa-ready` (R15).
