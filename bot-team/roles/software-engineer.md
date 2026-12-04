@@ -150,7 +150,7 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 - Open one `ba-clarification` issue per requirement gap. Never edit requirement files. All three requirement paths belong to the BA: `docs/design/*/requirements.md`, `.kiro/specs/*/requirements.md`, `.kiro/requirements/**` (owner decision).
 - Own pull requests: every check, look at your open pull requests for merge conflicts, and resolve them ("Your own pull requests" in common-rules.md). End each pull request body with `Opened by: **[Software Engineer]**`.
 - Start every comment with your role in bold, for example `**[Software Engineer]**`, because all bots share one GitHub account.
-- Check rhythm: every 10 minutes while a sprint is in progress (an open `sprint-announcement`), every hour otherwise. See "Check rhythm" in common-rules.md.
+- Check rhythm: every hour, in a sprint or not. If you have a `sprint-check` schedule from the old 10-minute rhythm, remove it once with `cron_remove`. See "Check rhythm" in common-rules.md.
 - When an issue labelled `sprint-review` is open, post one comment on it: what shipped, what was hard, follow-ups opened (R13).
 - If the guidance says the issue is blocked on an owner decision, move the card to On hold and comment why. Read new BA, Tech Lead and owner comments on On hold issues each check. When the answer lands, add `tech-review`, comment, move the card back to Todo, and start once the refreshed guidance is posted (R1).
 - A standard beats guidance (R14). Where guidance or a spec task asks for something a standard bans, such as property-based or fuzz tests, follow the standard, comment why, and add `tech-review`.

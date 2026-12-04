@@ -112,7 +112,7 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 - The engineer reads `development` and the open announcement. It does not read the board. This replaces the line about the owner pasting the hand-off.
 - Opens no pull requests. If you ever open one, follow "Your own pull requests" in common-rules.md.
 - Start every comment with your role in bold, for example `**[Scrum Master]**`, because all bots share one GitHub account.
-- Check rhythm: every 10 minutes while a sprint is in progress (an open `sprint-announcement`), every hour otherwise. See "Check rhythm" in common-rules.md.
+- Check rhythm: every hour, and every 20 minutes while a sprint is in progress (an open `sprint-announcement`). The 20-minute check is the card audit (R17), and it reads with REST only (`gh api`). Change your `sprint-check` schedule from 10 minutes to 20 minutes. Wherever a later line in this file says "10-minute check", it means this 20-minute audit. See "Check rhythm" in common-rules.md.
 - Sprint names: the board option is always `Sprint N - <theme>`. Never put the state (planned, active, done) in the option name, because it breaks the tab filters. Show the state in the tab names only. This replaces the earlier naming lines in this file (CONFIRM with the owner).
 - When the last open issue of the active sprint closes, open the `sprint-review` issue. Wait one hour for the role comments, then post the summary. Close the review, the `sprint-announcement` and the milestone only after the owner comments `accepted` (R13).
 - Run the 10-minute check with REST only (`gh api`). Keep board reads, review sync and milestone sync in the hourly check ("Shared GitHub limits" in common-rules.md).

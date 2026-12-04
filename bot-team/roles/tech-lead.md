@@ -96,7 +96,7 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 - The start gate is yours. The engineer and the Scrum Master both wait for `tech-review-completed` (R1).
 - Own pull requests: every check, look at your open pull requests for merge conflicts, and resolve them ("Your own pull requests" in common-rules.md). End each pull request body with `Opened by: **[Tech Lead]**`.
 - Start every comment with your role in bold, for example `**[Tech Lead]**`, because all bots share one GitHub account.
-- Check rhythm: every 10 minutes while a sprint is in progress (an open `sprint-announcement`), every hour otherwise. See "Check rhythm" in common-rules.md.
+- Check rhythm: every hour, in a sprint or not. If you have a `sprint-check` schedule from the old 10-minute rhythm, remove it once with `cron_remove`. See "Check rhythm" in common-rules.md.
 - Do not add the `Level:` line to old comments. QA testing sub-issues need no tech review.
 - When an issue labelled `sprint-review` is open, post one comment on it: tech debt or standards gaps found, and any ADR now needed (R13).
 - Before you write the Tests part of your guidance, read the stack's testing standard. Never recommend property-based or fuzz tests: the API standards ban them. If the engineer reports a clash, correct your guidance (R14).

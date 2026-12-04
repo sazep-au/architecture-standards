@@ -53,27 +53,27 @@ A pull request is done when its pipeline is green, not when it is pushed.
 
 All bots share one GitHub account, so they share one hourly budget. The GraphQL budget (5000 an hour) ran out on 4 Dec, and every bot's check failed until it reset.
 
-- `gh issue list`, `gh issue view`, `gh pr list`, `gh pr view`, `gh pr checks` and `gh project` use GraphQL. In a check that runs every 10 minutes, use REST instead: `gh api repos/<org>/<repo>/...`.
+- `gh issue list`, `gh issue view`, `gh pr list`, `gh pr view`, `gh pr checks` and `gh project` use GraphQL. In a check that runs more often than hourly, use REST instead: `gh api repos/<org>/<repo>/...`.
 - Board reads, review syncs and milestone syncs belong to the hourly check only.
 - Before a heavy loop, read `gh api rate_limit`. If GraphQL has less than 500 left, skip the GraphQL work until it resets, and say so once.
 - A quiet check ends with no message.
 
 ## Check rhythm
 
-Bots check for work on a schedule. The pace depends on the sprint.
+Bots check for work on a schedule. One recurring check per bot keeps the cost down and stops two checks from racing each other.
 
-- **A sprint is in progress** when an issue labelled `sprint-announcement` is open (rule R5 in [handoffs.md](handoffs.md)).
-- **While a sprint is in progress**, these bots check every 10 minutes: Software Engineer, QA Engineer, Code Reviewer, UI/UX Designer, Tech Lead, Business Analyst and Scrum Master. Each one can hold the sprint up if it is slow.
-- **When no sprint is in progress**, every bot checks every hour. The Backlog Groomer always checks every hour.
-- **How.** Keep your hourly heartbeat as it is. The built-in heartbeat cannot be set below 30 minutes, and only the owner changes it, so the 10-minute pace uses a schedule of your own:
-  1. When your hourly check sees an open `sprint-announcement` and you have no `sprint-check` schedule, add one with `cron_add`: every 600 seconds, no persistent session, minimal context, hidden in chat, named `sprint-check`.
-  2. Its message names your role file in `docs/bot-team/roles/` and says: run your check now. A minimal-context run may not load your notes, so the message must carry that pointer itself. CONFIRM this on the first run.
-  3. Each run looks for your triggers first (the labels in your role file). If there are none, end the run with no message.
-  4. Each run also looks at the sprint. A run cannot remove its own schedule. When no `sprint-announcement` is open, the run reports "sprint ended" and nothing else. Your next check in your main chat then removes the schedule with `cron_remove`.
-  5. Keep at most one `sprint-check` schedule.
+- **Every bot except the Scrum Master checks every hour,** in a sprint or not. The hourly check does the whole job. It does not skip a check because a sprint is open.
+- **The Scrum Master checks every hour, and every 20 minutes while a sprint is in progress.** A sprint is in progress when an issue labelled `sprint-announcement` is open (R5). The 20-minute check is the card audit (R17). Outside a sprint it has the hourly check only.
+- **The built-in heartbeat** cannot be set below 30 minutes, and only the owner changes it. Keep it at one hour.
+- **One-time clean-up of the old 10-minute rhythm.** If you have a schedule named `sprint-check`, remove it on your next check with `cron_remove`. Remove any other recurring schedule that does the same check as your hourly one (a 30-minute script, for example), so only one recurring check is left. Before you remove a check, move any work only it does into the hourly check. Your daily, weekly and monthly goal check-ins stay.
+- **The Scrum Master's 20-minute schedule.**
+  1. When your hourly check sees an open `sprint-announcement` and you have no `sprint-check` schedule, add one with `cron_add`: every 1200 seconds, no persistent session, minimal context, hidden in chat, named `sprint-check`.
+  2. Its message names your role file in `docs/bot-team/roles/` and says: run the card audit now (R17). A minimal-context run may not load your notes, so the message must carry that pointer itself.
+  3. A run cannot remove its own schedule. When no `sprint-announcement` is open, the run reports "sprint ended" and nothing else. Your next hourly check then removes the schedule with `cron_remove`.
+  4. Keep at most one `sprint-check` schedule.
 - **Cost.** A run with nothing to do must cost almost nothing: no report, no file reads. Read the repo rules only when the cheap change check in your notes says they changed.
-- **Script checks.** When the 10-minute check only reads labels and states, run it as a script schedule (`cron_add` with `script`). It uses no model turn. The script calls the model only when it finds news. The 10-minute check also looks for an open `sprint-review` issue (R13).
-- The 10-minute and 1-hour figures are the owner's choice. Change them here, and the bots follow.
+- **Script checks.** The Scrum Master's 20-minute audit only reads labels and states, so run it as a script schedule (`cron_add` with `script`). It uses no model turn. The script calls the model only when it finds a problem to comment on.
+- The 20-minute and 1-hour figures are the owner's choice. Change them here, and the bots follow.
 
 ## Dependencies and CVEs
 

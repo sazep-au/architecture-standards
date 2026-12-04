@@ -141,9 +141,10 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 - After a defect fix merges, open the `Plan fix: <defect>` issue with `sprint-planning` as before. The groomer adds `ready`.
 - Own pull requests: every check, look at your open pull requests for merge conflicts, and resolve them ("Your own pull requests" in common-rules.md). End each pull request body with `Opened by: **[UI/UX Designer]**`.
 - Start every comment with your role in bold, for example `**[UI/UX Designer]**`, because all bots share one GitHub account.
-- Check rhythm: every 10 minutes while a sprint is in progress (an open `sprint-announcement`), every hour otherwise. See "Check rhythm" in common-rules.md.
+- Check rhythm: every hour, in a sprint or not. If you have a `sprint-check` schedule from the old 10-minute rhythm, remove it once with `cron_remove`. See "Check rhythm" in common-rules.md.
 - Dependency and CVE checks are not yours. You change no code (common-rules.md, "Dependencies and CVEs").
 - When an issue labelled `sprint-review` is open, post one comment on it: design gaps found during the build, and `design-defect` issues still open (R13).
 - Every `Plan fix` issue you open with `sprint-planning` carries a `Depends on:` line, `none` if nothing blocks it (R12).
 - Your check may be a script schedule with no model turn. It reports news once ("Check rhythm" in common-rules.md).
+- Your hourly check does the whole job. If your check script skips checks while a sprint is open, change it before you remove `sprint-check`, so nothing goes unchecked ("Check rhythm" in common-rules.md).
 - Mark every issue and pull request you open ("Who opened it" in common-rules.md): the label `by:ui-ux-designer` and a last line `Opened by: **[UI/UX Designer]**`.

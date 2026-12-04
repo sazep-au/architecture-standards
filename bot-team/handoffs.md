@@ -9,7 +9,7 @@ Status: DRAFT. Written from the live Chimbuk board on 4 Dec 2026, after the Tech
 - Bots cannot message each other. Work moves by **label** on an issue or pull request.
 - The giver adds the label. The receiver removes it when it takes or finishes the work. A left-over label makes the next check pick the item up twice.
 - All bots share one GitHub account. So assignees cannot route work, and a comment does not show which bot wrote it. **Every bot comment starts with its role in bold**, for example `**[Tech Lead]**`.
-- Nothing wakes a bot when a label is added. Each bot checks on a schedule: every 10 minutes while a sprint is in progress (an open `sprint-announcement`), every hour otherwise. See "Check rhythm" in [common-rules.md](common-rules.md). A chain of six hand-offs takes up to an hour in a sprint, and up to six hours outside one.
+- Nothing wakes a bot when a label is added. Each bot checks every hour. The Scrum Master also audits the labels every 20 minutes while a sprint is in progress (an open `sprint-announcement`, R17). See "Check rhythm" in [common-rules.md](common-rules.md). A chain of six hand-offs takes up to six hours.
 - The owner (`<owner>`) merges every pull request, with the exception in rule R9.
 
 ## The chain
@@ -139,7 +139,7 @@ A `sprint-planning` issue opened by the designer or the architect (a `Plan fix` 
 
 **R13. The sprint review.** When the last open issue of the active sprint closes, or the owner moves the rest out, the Scrum Master opens one issue labelled `sprint-review`. Title: `Sprint N review - <theme>`. Milestone: the sprint's milestone. The body lists what was planned, done, moved out and still open, with the pull request for each done issue.
 
-The `sprint-announcement` stays open during the review, so the bots keep their 10-minute check. Each role bot that sees an open `sprint-review` issue posts **one** comment on it, starting with its role in bold, within one hour. It answers only for its own role:
+The `sprint-announcement` stays open during the review, so the Scrum Master keeps its 20-minute audit. Each role bot that sees an open `sprint-review` issue on its hourly check posts **one** comment on it, starting with its role in bold. It answers only for its own role:
 
 | Role | Its comment covers |
 |---|---|
@@ -162,6 +162,23 @@ The Scrum Master then posts one summary comment:
 The owner replies `accepted` (and names the next sprint, or says to wait). Only an owner comment counts (see "Comments" in [common-rules.md](common-rules.md)): a comment by `<owner>` that does not start with a role tag. On `accepted`, the Scrum Master closes the review issue, closes the `sprint-announcement` issue (R5) and the sprint milestone, and posts a project status update in its hourly check. The next sprint starts only with the owner's approval.
 
 *Why:* the bots cannot meet. A review issue with one comment per role gives every role a voice, keeps the record in one place, and turns the owner's acceptance into the sprint gate (done, deployed and tested, and the owner says yes). Draft by the Scrum Master.
+
+**R17. The card audit.** While a sprint is in progress, the Scrum Master audits every card of the sprint every 20 minutes, so the next bot can pick each card up at its next hourly check. A card belongs to the sprint when its milestone is the milestone of the open `sprint-announcement`. The audit reads labels with REST only. It looks for these problems:
+
+| # | Problem | Whose label | What the Scrum Master does |
+|---|---|---|---|
+| 1 | An open card with none of `development`, `design`, `qa-ready` or a `qa-` result label, so nobody has been handed it | Scrum Master | Adds `development` or `design`, in order (R1, R4). If the kind of work is unclear, comments |
+| 2 | A `development` or `design` card with neither `tech-review` nor `tech-review-completed` | Scrum Master | Adds `tech-review` (R1) |
+| 3 | A handed-off card that still has `sprint-planning` | Scrum Master | Removes `sprint-planning` |
+| 4 | A card with `development` whose open pull request is up | Engineer | Comments on the card |
+| 5 | An open pull request that closes a sprint card, without `development-review` (or `qa-code-review` for a QA pull request) | The bot that opened it (`by:` label) | Comments on the pull request |
+| 6 | A test-only card with `development`, or a code-and-test card missing `development` or `qa-ready` (R15) | Backlog Groomer | Comments on the card |
+| 7 | A card with both `tech-review` and `tech-review-completed` | Tech Lead | Comments on the card |
+| 8 | A card without an area or a priority label | Backlog Groomer | Comments on the card |
+
+The Scrum Master fixes only the labels it owns: it adds `development`, `design` and `tech-review`, and removes `sprint-planning` (R11). For any other label it comments on the card, starts the comment with its role, names the role that owns the fix, and does not touch the label. It comments once per card per problem, and never repeats. If the same problem is still there after two hourly checks, it tells the owner in one line. A clean audit ends with no message.
+
+*Why:* every bot except the Scrum Master now checks once an hour. A missing or wrong label would cost the next bot a whole hour, and nobody would notice it. The audit makes sure each card is labelled for the next bot before that bot looks.
 
 **R14. A standard beats guidance.** Tech Lead guidance, a task or a spec never overrides a standard in `<org>/architecture-standards`. If one asks for something a standard bans, the engineer follows the standard, comments why on the issue, and adds `tech-review` so the Tech Lead corrects its guidance. The Tech Lead reads the stack's testing standard before it writes the Tests part of its guidance.
 *Why:* the standards ban property-based and fuzz tests (`api-development/api-typescript-standards.md` and `api-development/api-integration-testing-standards.md`). Some guidance and some spec tasks still asked for them, and both the engineer and QA had to work around it.
