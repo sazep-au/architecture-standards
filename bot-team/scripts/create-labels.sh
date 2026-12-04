@@ -14,7 +14,7 @@ labels=(
   "amigos-ready|0E8A16|Feature requirements and design signed off; ready for the backlog groomer"
   "sprint-planning|FBCA04|Code work for the Scrum Master to plan"
   "backlog|EDEDED|Groomed, not started"
-  "ready|0E8A16|No open dependency or decision; a bot can pick it up"
+  "ready|0E8A16|Groomed and unblocked. Not the same as in a sprint (see development and design)"
   "development-review|1D76DB|Development PR ready for review"
   "ba-clarification|D876E3|Requirement gap found by development; BA to clarify"
   "ba-changes-requested|D876E3|BA review needs design changes; designer to revisit (see the linked design-defect issue)"

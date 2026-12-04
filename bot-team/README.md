@@ -35,7 +35,7 @@ The full chain, with the label at every hand-off, is in **[handoffs.md](handoffs
 2. The designer opens a design pull request. The BA approves it (`ba-approved`) or asks for changes (`ba-changes-requested`).
 3. The BA opens an issue labelled `amigos-ready` and `tech-review`.
 4. The Backlog Groomer splits it into small issues (`sprint-planning`, `ready`). The Tech Lead gives guidance and adds `tech-review-completed`.
-5. The Scrum Master plans a sprint, the owner approves it, and the Scrum Master opens a `sprint-announcement`. It hands each `ready` issue to the builder with `development` (code) or `design` (screens).
+5. The Scrum Master plans a sprint, the owner approves it, and the Scrum Master opens a `sprint-announcement`. It puts each issue of the sprint on `development` (code) or `design` (screens), in dependency order.
 6. The Software Engineer builds it. The PR gets `development-review`. The issue gets `qa-ready`.
 7. The Code Reviewer labels the PR `review-passed` or `review-failed`. The QA Engineer labels the issue `qa-passed`, `qa-failed` or `qa-deferred` (tests that need a deploy).
 8. The pipeline must be green. The owner merges. The card moves to `Done`.

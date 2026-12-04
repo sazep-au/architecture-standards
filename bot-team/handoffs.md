@@ -48,7 +48,7 @@ Side paths: the engineer opens `ba-clarification` for a requirement gap (the BA 
 | `tech-review` | issue | BA (with `amigos-ready`), Scrum Master, engineer, owner | Tech Lead | Tech Lead, when it adds `tech-review-completed` |
 | `tech-review-completed` | issue | Tech Lead | engineer (start gate), Scrum Master (hand-off gate) | nobody |
 | `sprint-planning` | issue | groomer (or designer or architect, see R8) | Scrum Master | Scrum Master, at hand-off |
-| `ready` | issue | groomer (when it grooms, and again when the last dependency closes, R12) | Scrum Master (hand-off gate) | nobody |
+| `ready` | issue | groomer (when it grooms, and again when the last dependency closes, R12) | Scrum Master (planning signal) | nobody |
 | `development` | issue | Scrum Master | engineer | engineer, when its PR is up |
 | `design` | issue | Scrum Master | designer | designer, when its PR is up |
 | `sprint-announcement` | issue | Scrum Master | engineer, designer | Scrum Master closes the issue when the sprint ends |
@@ -66,11 +66,24 @@ Side paths: the engineer opens `ba-clarification` for a requirement gap (the BA 
 
 The old `requirements-handoff` label is retired. `amigos-ready` replaced it.
 
+## Issue states
+
+Three labels answer three different questions. No label is needed for the fourth.
+
+| Question | Answer | Label | Set by |
+|---|---|---|---|
+| Has the groomer finished, and does something still block it? | Groomed, still blocked | `sprint-planning`, no `ready` | groomer |
+| Groomed, and nothing blocks it? | Eligible for a sprint | `sprint-planning` and `ready` | groomer |
+| Is it in the sprint? | In the sprint | `development` or `design` | Scrum Master |
+| Can the builder start it now? | In the sprint, every `Depends on` issue closed, `tech-review-completed` | none: the builder checks | builder |
+
+`ready` stays on the issue after hand-off and after it closes. That is harmless.
+
 ## Rules that close the gaps
 
 These came from a review of the live board. Each has the reason.
 
-**R1. The start gate.** The Scrum Master adds `development` only to an issue that has `ready` and `tech-review-completed`. If an issue has `ready` but no tech label, the Scrum Master adds `tech-review` and waits. When it plans an upcoming sprint, it adds `tech-review` to every issue in that sprint that has neither tech label, so the guidance is ready before the sprint starts. The engineer starts only an issue with `development` and `tech-review-completed`, in a sprint whose `sprint-announcement` is open.
+**R1. The start gate.** The Scrum Master puts the issues of the sprint it starts on `development` or `design`, in dependency order and priority order (`P0` first). It does not need `ready` for that (see R4). It adds `development` only to an issue that has `tech-review-completed`. If an issue has no tech label, it adds `tech-review` and waits. When it plans an upcoming sprint, it adds `tech-review` to every issue in that sprint that has neither tech label, so the guidance is ready before the sprint starts. The engineer starts only an issue that has `development` and `tech-review-completed`, in a sprint whose `sprint-announcement` is open, and whose `Depends on` issues are all closed.
 *Why:* 14 of the 17 `development` issues had neither tech label. The engineer skips them, and nobody was set to add the label, so they were stuck. A one-off pass by the Tech Lead on 4 Dec cleared them, but new issues arrive every day.
 
 **R2. The Tech Lead works the label.** Each check, the Tech Lead takes every issue labelled `tech-review`. It adds `tech-review` itself only when the owner asks. It never reviews an issue that already has `tech-review-completed`, unless the issue changed. If `tech-review` is added to an issue that already has guidance and nothing has changed, the Tech Lead replies with a link to its guidance and removes `tech-review`.
@@ -79,8 +92,8 @@ These came from a review of the live board. Each has the reason.
 **R3. Two levels of tech review.** The Tech Lead reviews at the feature level on the `amigos-ready` issue (approach, ADR needed or not, risks) and at the task level on each child issue (files, tests, standards). Task-level guidance may link to the feature-level comment. Each guidance comment has a `Level: feature` or `Level: task` line.
 *Why:* this is what the Tech Lead does today, and its own role card confirms it. Open question A in the README asks the owner to confirm it.
 
-**R4. Hand off in order.** The Scrum Master hands off a sprint's issues in dependency order and priority order (`P0` first). An issue with an open dependency does not get `development` or `design`.
-*Why:* `ready` means no open dependency or decision. The engineer should not have to discover blocked work.
+**R4. Hand off the whole sprint; start in order.** The Scrum Master puts the whole sprint on `development` or `design`, in dependency order and priority order (`P0` first). An issue that waits on an earlier issue of the same sprint is handed off too. It stays in the sprint, and the engineer does not start it until every issue in its `Depends on` line is closed. The engineer checks that itself, because a label for it would lag by one check.
+*Why:* `ready` is the groomer's verdict: nothing blocks the issue when it is groomed. `development` means in the sprint. 13 open `development` issues had no `ready` because they wait on earlier issues of the sprint. That is a normal state, not an error.
 
 **R5. The sprint gate.** The Scrum Master opens one issue labelled `sprint-announcement` when a sprint starts (title: `Sprint N started - <theme>`). It closes the issue when the sprint ends. The engineer and designer take `development` and `design` cards only while an announcement is open.
 *Why:* the label exists and bots use it, but no role file named it.
@@ -113,4 +126,4 @@ Recommended: the owner does not promote a release to `prd` while any of its issu
 **R11. One owner per label.** Only the "Added by" bot adds a label, and only the "Removed by" bot removes it. A bot that finds a label wrong comments on the issue and tells the owner. It does not fix another bot's label.
 
 **R12. `ready` follows the dependencies.** Each check, the Backlog Groomer looks at the `sprint-planning` issues that lack `ready`. When every issue in an issue's `Depends on` line is closed and no owner decision is open, it adds `ready`.
-*Why:* the Scrum Master hands off only `ready` issues (R4). Four issues were unblocked when their dependency merged, and none got `ready`, because the groomer's rule covered `ready` only at the time of grooming.
+*Why:* `ready` tells everyone which groomed issues nothing blocks. Four issues were unblocked when their dependency merged, and none got `ready`, because the groomer's rule covered `ready` only at the time of grooming.

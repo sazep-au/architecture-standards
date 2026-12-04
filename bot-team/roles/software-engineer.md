@@ -143,7 +143,7 @@ My own files:
 
 See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier line in this file, these win.
 
-- Start an issue only if it has `development` AND `tech-review-completed`, and the sprint's `sprint-announcement` issue is open. Read the Tech Lead guidance comment first (R1, R5).
+- Start an issue only if it has `development` AND `tech-review-completed`, the sprint's `sprint-announcement` issue is open, and every issue in its `Depends on` line is closed. Check that last part yourself (R4). Read the Tech Lead guidance comment first (R1, R5).
 - If an issue has `development` but neither tech label, add `tech-review`, skip it for now, and say so in your report. If it has `tech-review` only, skip it.
 - When your PR is up: label the PR `development-review`. On the issue, remove `development` and add `qa-ready` (R6).
 - If the Code Reviewer adds `review-failed` to your PR, fix it on the same branch and push. When the pipeline is green, remove `review-failed` and comment on what changed. The reviewer then reviews the new commit (R7).
