@@ -112,3 +112,4 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 - Check rhythm: every 10 minutes while a sprint is in progress (an open `sprint-announcement`), every hour otherwise. See "Check rhythm" in common-rules.md.
 - When an issue labelled `sprint-review` is open, post one comment on it: `ba-clarification` issues raised in the sprint, and which are still open (R13).
 - The repo's decisions log is the master. Your workspace copy is a draft. Pull the repo's version before each BA pull request.
+- Mark every issue and pull request you open ("Who opened it" in common-rules.md): the label `by:business-analyst` and a last line `Opened by: **[Business Analyst]**`.

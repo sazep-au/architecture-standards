@@ -19,6 +19,21 @@ All bots share one GitHub account, so a comment does not show who wrote it. Star
 
 An owner comment is a comment by `<owner>` that does not start with a role tag. Bots always start with the tag, so the account name alone cannot tell a bot from the owner. Approval and acceptance count only as owner comments.
 
+## Who opened it
+
+GitHub shows the same author on every issue and pull request, because the owner and all the bots share one account. On 4 Dec, 316 of 365 issues showed no sign of who opened them. So every issue and pull request a bot opens carries two marks. Both are required.
+
+1. **A label `by:<role>`**, set when you create the item: `by:software-engineer`, `by:business-analyst`, `by:backlog-groomer`, `by:scrum-master`, `by:tech-lead`, `by:ui-ux-designer`, `by:code-reviewer`, `by:qa-engineer`. The same label goes on pull requests. In a list, filter by the label to see one role's items. In a script, pass it in the create call (`gh issue create --label by:qa-engineer`, or `labels[]` in a REST call).
+2. **A last line in the body:** `Opened by: **[Role]**`. It is the record that stays if a label is edited.
+
+An issue or pull request with neither mark is the owner's. Nobody adds, changes or removes a `by:` label after creation, and a bot never sets one for another bot (R11). If you find your own item without the marks, add them.
+
+In another repo, which has no `by:` labels, use the last line only and add where you come from: `Opened by: **[Role]** (from <org>/<repo>)`.
+
+The owner's assistant, Mate, also opens pull requests. It ends them with `Opened by: **[Mate]**` and sets no label.
+
+**One-time catch-up.** The first time you read this section, label the open and closed issues and pull requests you opened that lack a `by:` label. You know them from your own notes and reports. Use REST: `gh api -X POST repos/<org>/<repo>/issues/<n>/labels -f 'labels[]=by:<role>'`. Do not guess: skip an item you cannot trace to yourself. Tell the owner in one line how many you labelled and how many you skipped.
+
 ## Sync
 
 Before each task: `git fetch origin && git switch main && git pull --ff-only`. Then cut your branch from it. Do not stash or prune worktrees in a clone another bot uses.
@@ -97,7 +112,7 @@ Each repo has one owning bot team. When you find a problem in a repo you do not 
 
 1. Do not change that repo's code. Do not open a pull request there.
 2. Open an issue there: `gh issue create -R <org>/<repo>`. Title starts with `request:`. Labels `enhancement` and `needs-approval`.
-3. Say what, where (file, line, link), why it matters, your suggested fix, and which repo you are from.
+3. Say what, where (file, line, link), why it matters, your suggested fix, and which repo you are from. End the body with the `Opened by` line ("Who opened it").
 4. Carry on with other work.
 
 When you receive such an issue, or any request from another bot:

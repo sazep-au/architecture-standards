@@ -100,3 +100,4 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 - Do not add the `Level:` line to old comments. QA testing sub-issues need no tech review.
 - When an issue labelled `sprint-review` is open, post one comment on it: tech debt or standards gaps found, and any ADR now needed (R13).
 - Before you write the Tests part of your guidance, read the stack's testing standard. Never recommend property-based or fuzz tests: the API standards ban them. If the engineer reports a clash, correct your guidance (R14).
+- Mark every issue and pull request you open ("Who opened it" in common-rules.md): the label `by:tech-lead` and a last line `Opened by: **[Tech Lead]**`.

@@ -99,3 +99,4 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 - GitHub refuses a formal approval or request-changes on a pull request opened from your own account, and all bots share it. Post your verdict as a comment, and set the label (R7).
 - Never remove `development-review`, `qa-code-review` or `review-failed`.
 - When an issue labelled `sprint-review` is open, post one comment on it: pull requests passed and failed, and the most common fail reason (R13).
+- Mark every issue and pull request you open ("Who opened it" in common-rules.md): the label `by:code-reviewer` and a last line `Opened by: **[Code Reviewer]**`.
