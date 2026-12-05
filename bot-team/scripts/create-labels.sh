@@ -31,6 +31,8 @@ labels=(
   "deployed|0E8A16|The owner has deployed. QA can run the deferred tests"
   "by:technical-writer|BFDADC|Opened by the Technical Writer bot"
   "documentation|0075CA|Documentation work: the Technical Writer picks it up"
+  "content|F9D0C4|Copy work: the Content Writer picks it up"
+  "by:content-writer|BFDADC|Opened by the Content Writer bot"
   "sprint-announcement|EDEDED|Sprint started or closed. Open means the sprint is active"
   "sprint-review|C5DEF5|Sprint review: each role comments once, the owner accepts"
   "by:software-engineer|BFDADC|Opened by the Software Engineer bot"

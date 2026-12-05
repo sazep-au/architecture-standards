@@ -8,7 +8,7 @@ Placeholders: `<product>` (short name, for example `acme`), `<Product>` (display
 
 ## 1. The team
 
-Nine bots per product. Each has its own workspace, memory and brief.
+Ten bots per product. Each has its own workspace, memory and brief.
 
 | Bot name | Display name | Job in one line | Role file |
 |---|---|---|---|
@@ -21,12 +21,13 @@ Nine bots per product. Each has its own workspace, memory and brief.
 | `<product>-code-reviewer` | `<Product> Code Reviewer` | Reviews pull requests against the architecture standards. | [roles/code-reviewer.md](roles/code-reviewer.md) |
 | `<product>-qa-engineer` | `<Product> QA Engineer` | Owns the test plan and tests. Gives the PASS or BLOCKED verdict. | [roles/qa-engineer.md](roles/qa-engineer.md) |
 | `<product>-technical-writer` | `<Product> Technical Writer` | Owns the guides and the help articles, and keeps them true. | [roles/technical-writer.md](roles/technical-writer.md) |
+| `<product>-content-writer` | `<Product> Content Writer` | Owns the words people read: site copy, email templates, screen text, release announcements. | [roles/content-writer.md](roles/content-writer.md) |
 
 Name every bot `<product>-<role>`, as in the table. The bot id cannot be changed later. Renaming a bot changes only the name it shows, not its id, its workspace or its memory. (Chimbuk's engineer has the older id `chimbuk` for this reason.)
 
 People: the **product owner (PO)** decides requirements and open questions. The **owner** (`<owner>`) approves sprints and bot-to-bot requests, and merges every pull request. They can be the same person.
 
-An architect bot also raised `architecture-review` issues on Chimbuk. A release manager bot (release plans and the deploy order) and a content writer bot were added later. None of the three has a role file yet. Add one when the product needs the role, and ask the bot to write its own role card first (step 9 below).
+An architect bot also raised `architecture-review` issues on Chimbuk. A release manager bot (release plans and the deploy order) was added later. Neither has a role file yet. The Content Writer role file is a draft from the kit author: the Chimbuk Content Writer never wrote a card. Add one when the product needs the role, and ask the bot to write its own role card first (step 9 below).
 
 ## 2. How work flows
 
@@ -64,7 +65,7 @@ Steps marked **you** need a person. A bot cannot do them.
    ```
 4. **you** Make an org project board with fields `Status` (`Todo`, `In Progress`, `Review`, `On hold`, `Done`), `Sprint` and `Priority`. Turn on the built-in workflow that sets Done when an issue closes.
 5. **you** Make a GitHub token for the bots' `gh` with scopes `repo`, `read:org` and `project`. Do not put it in any repo.
-6. **you** Create the six bots. In the dashboard: **Bots → + → New Bot**. Or in a terminal:
+6. **you** Create the ten bots. In the dashboard: **Bots → + → New Bot**. Or in a terminal:
    ```bash
    kirocrew agent create --name <product>-software-engineer --display-name "<Product> Software Engineer"
    kirocrew agent create --name <product>-business-analyst --display-name "<Product> Business Analyst"
@@ -75,6 +76,7 @@ Steps marked **you** need a person. A bot cannot do them.
    kirocrew agent create --name <product>-tech-lead --display-name "<Product> Tech Lead"
    kirocrew agent create --name <product>-ui-ux-designer --display-name "<Product> UI/UX Designer"
    kirocrew agent create --name <product>-technical-writer --display-name "<Product> Technical Writer"
+   kirocrew agent create --name <product>-content-writer --display-name "<Product> Content Writer"
    ```
 7. Put the briefs in the product repo. Copy [common-rules.md](common-rules.md), [handoffs.md](handoffs.md) and the `roles/` folder to `docs/bot-team/`, replace the placeholders, and open a pull request. Merge it. The briefs then live in GitHub, not on one laptop. **Why this matters:** a bot's role is not stored in its agent spec (the spec stays empty). It lives in the bot's notes and chat. These files are the only durable copy.
 8. Start each bot with this message:
@@ -84,7 +86,7 @@ Steps marked **you** need a person. A bot cannot do them.
 
 ## 5. Acceptance check
 
-- [ ] Nine bots exist and each answers in its own thread.
+- [ ] Ten bots exist and each answers in its own thread.
 - [ ] The role files are merged into `docs/bot-team/` of the product repo.
 - [ ] All labels in section 3 exist, and the board has the three fields.
 - [ ] Closing an issue moves its card to Done.

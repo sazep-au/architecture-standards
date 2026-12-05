@@ -58,6 +58,7 @@ Sprint end: the Scrum Master opens `sprint-review`. Each role comments once. The
 | `deployment` | issue | Scrum Master, when the sprint's last `development` card has merged (R16) | owner (deploys), engineer (deploy notes), QA (runs the deferred tests) | Scrum Master closes the issue after QA's summary |
 | `deployed` | issue | the owner only, after the deploy (R16) | QA engineer | nobody |
 | `documentation` | issue, PR | the technical writer on its own issues and pull requests; the groomer on a card that changes only documentation (R15); the owner, to ask for docs | technical writer | nobody |
+| `content` | issue, PR | the content writer on its own issues and pull requests; the groomer on a card that changes only copy (R15); the owner, to ask for copy | content writer | nobody |
 | `by:<role>` | issue, PR | the bot that opened it, on creation ("Who opened it" in common-rules.md) | everyone, to see who opened it | nobody |
 | `development-review` | PR | engineer | code reviewer | nobody |
 | `review-passed` | PR | code reviewer | owner | code reviewer, when a newer commit fails review |
@@ -154,6 +155,7 @@ The `sprint-announcement` stays open during the review, so the Scrum Master keep
 | Business Analyst | requirement gaps (`ba-clarification`) raised in the sprint, and which are still open |
 | Backlog Groomer | how many `sprint-planning` issues are `ready` for the next planned sprint |
 | Technical Writer | the documentation that shipped in the sprint, the pages now out of date, and the articles added |
+| Content Writer | the copy that shipped in the sprint, and the text now out of date |
 
 A role with nothing to report still comments: `Nothing to report.` If a role has not commented after one hour, the Scrum Master notes it in the summary and goes on.
 
@@ -171,11 +173,11 @@ The owner replies `accepted` (and names the next sprint, or says to wait). Only 
 
 | # | Problem | Whose label | What the Scrum Master does |
 |---|---|---|---|
-| 1 | An open card with none of `development`, `design`, `documentation`, `qa-ready` or a `qa-` result label, so nobody has been handed it | Scrum Master | Adds `development` or `design`, in order (R1, R4). If the kind of work is unclear, comments |
+| 1 | An open card with none of `development`, `design`, `documentation`, `content`, `qa-ready` or a `qa-` result label, so nobody has been handed it | Scrum Master | Adds `development` or `design`, in order (R1, R4). If the kind of work is unclear, comments |
 | 2 | A `development` or `design` card with neither `tech-review` nor `tech-review-completed` | Scrum Master | Adds `tech-review` (R1) |
 | 3 | A handed-off card that still has `sprint-planning` | Scrum Master | Removes `sprint-planning` |
 | 4 | A card with `development` whose open pull request is up | Engineer | Comments on the card |
-| 5 | An open pull request that closes a sprint card, without `development-review` (or `qa-code-review` for a QA pull request). A documentation pull request (label `documentation`) is exempt: the owner reviews it | The bot that opened it (`by:` label) | Comments on the pull request |
+| 5 | An open pull request that closes a sprint card, without `development-review` (or `qa-code-review` for a QA pull request). A documentation or copy pull request (label `documentation` or `content`) is exempt: the owner reviews it | The bot that opened it (`by:` label) | Comments on the pull request |
 | 6 | A test-only card with `development`, or a code-and-test card missing `development` or `qa-ready` (R15) | Backlog Groomer | Comments on the card |
 | 7 | A card with both `tech-review` and `tech-review-completed` | Tech Lead | Comments on the card |
 | 8 | A card without an area or a priority label | Backlog Groomer | Comments on the card |
@@ -195,6 +197,7 @@ The Scrum Master fixes only the labels it owns: it adds `development`, `design` 
 | Test only | Only the QA-owned suites (`tests/*-api`, end-to-end). No product code. | `qa-ready`. **No** `development`. |
 | Code and test | Product code, and QA-owned suites | `development` and `qa-ready`. |
 | Docs only | Only documentation: guides, help articles, the README. No code and no test. | `documentation`. **No** `development`. The Technical Writer takes it. |
+| Copy only | Only words: site copy, email templates, screen text in message files. No logic and no test. | `content`. **No** `development`. The Content Writer takes it. |
 
 A docs-only card about a feature depends on the feature's code card (`Depends on`), because the writer documents what has merged ("Boundaries" in the technical writer's role file).
 
