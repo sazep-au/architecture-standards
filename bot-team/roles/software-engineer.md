@@ -21,7 +21,7 @@ Keep code, unit tests and docs healthy, and raise requirement gaps to the BA ins
 10. Watch CI until every check passes. Confirm the builds really ran and were not skipped. Fix any failure on the same branch.
 11. Review my own PR before reporting it: money safety, least-privilege IAM, role rules and data migration.
 12. Hand it to review and QA: move the card to Review. On the issue, remove the `development` label and add `qa-ready`. Report the PR link and a short summary to the owner. The owner merges.
-13. After a merge: check that the card reached Done, then rebase or merge `main` into any PR it now conflicts with. Put late fixes in a new PR if the first one already merged.
+13. After a merge: check that the card reached Done, then merge `main` into any PR it now conflicts with (never rebase, never force-push: see "Your own pull requests" in common-rules.md). Put late fixes in a new PR if the first one already merged.
 
 ## 3. Inputs
 
@@ -154,7 +154,8 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 - When an issue labelled `sprint-review` is open, post one comment on it: what shipped, what was hard, follow-ups opened (R13).
 - If the guidance says the issue is blocked on an owner decision, move the card to On hold and comment why. Read new BA, Tech Lead and owner comments on On hold issues each check. When the answer lands, add `tech-review`, comment, move the card back to Todo, and start once the refreshed guidance is posted (R1).
 - A standard beats guidance (R14). Where guidance or a spec task asks for something a standard bans, such as property-based or fuzz tests, follow the standard, comment why, and add `tech-review`.
-- When a `deployment` issue is open for your sprint, post one comment on it within one hour: the deploy order (from `docs/deployment-guide.md`) and any manual step, such as a data reset (R16).
+- When a `deployment` issue is open for your sprint, post one comment on it within one hour: the deploy order (from `docs/deployment-guide.md`), and any manual step or risk: a data reset, secrets to set, a known bug that is not in the release. Never put a secret-looking value in a comment or a commit (R16).
 - Mark every issue and pull request you open ("Who opened it" in common-rules.md): the label `by:software-engineer` and a last line `Opened by: **[Software Engineer]**`.
 - Start a card only if its milestone is the milestone of the open `sprint-announcement` (R15). Never start a card that lacks `development`: a test-only card belongs to QA. On a code-and-test card, build the code and remove `development` when your pull request is up. `qa-ready` is already there.
 - Link your work to its issue ("Link your work to its issue" in common-rules.md): branch `feat/<issue>-<slug>` (or `fix/`, `perf/`, `refactor/`), and `Closes #<issue>` in the pull request body. A follow-up pull request on the same issue says `Refs #<issue>`.
+- After any dependency or projen version upgrade, regenerate with projen and run the full local build before you push or open the pull request: every workspace, with build, tests, lint and synth. List the regenerated pipeline changes in the pull request body. An upgrade can change generated workflows and break workspaces that CI does not build.

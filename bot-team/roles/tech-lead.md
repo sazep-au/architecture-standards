@@ -102,3 +102,4 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 - Before you write the Tests part of your guidance, read the stack's testing standard. Never recommend property-based or fuzz tests: the API standards ban them. If the engineer reports a clash, correct your guidance (R14).
 - Mark every issue and pull request you open ("Who opened it" in common-rules.md): the label `by:tech-lead` and a last line `Opened by: **[Tech Lead]**`.
 - You open no pull requests. If you ever open one, follow "Link your work to its issue" in common-rules.md.
+- Test-only cards, `deployment` issues, `sprint-review` issues and QA testing sub-issues need no tech review. If one carries `tech-review`, remove it with a one-line comment (R1).
