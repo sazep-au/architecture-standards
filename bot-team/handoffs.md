@@ -175,7 +175,7 @@ The owner replies `accepted` (and names the next sprint, or says to wait). Only 
 | 2 | A `development` or `design` card with neither `tech-review` nor `tech-review-completed` | Scrum Master | Adds `tech-review` (R1) |
 | 3 | A handed-off card that still has `sprint-planning` | Scrum Master | Removes `sprint-planning` |
 | 4 | A card with `development` whose open pull request is up | Engineer | Comments on the card |
-| 5 | An open pull request that closes a sprint card, without `development-review` (or `qa-code-review` for a QA pull request) | The bot that opened it (`by:` label) | Comments on the pull request |
+| 5 | An open pull request that closes a sprint card, without `development-review` (or `qa-code-review` for a QA pull request). A documentation pull request (label `documentation`) is exempt: the owner reviews it | The bot that opened it (`by:` label) | Comments on the pull request |
 | 6 | A test-only card with `development`, or a code-and-test card missing `development` or `qa-ready` (R15) | Backlog Groomer | Comments on the card |
 | 7 | A card with both `tech-review` and `tech-review-completed` | Tech Lead | Comments on the card |
 | 8 | A card without an area or a priority label | Backlog Groomer | Comments on the card |
@@ -220,6 +220,7 @@ The engineer never starts a card without `development`, so it never picks up a t
 4. **QA runs the deferred cards.** When a `deployment` issue has `deployed`, QA takes each `qa-deferred` card whose merge commit is in the deployed commit. The deployed commit is the `head_sha` of the post-deploy test run. QA checks it with REST: `gh api repos/<org>/<repo>/compare/<merge-commit>...<head_sha> --jq .status` says `ahead` or `identical`. The post-deploy API test workflows (`04-...-test-*-api`) start by themselves after a deploy, so QA reads their results. For each card QA sets `qa-passed` or `qa-failed` and removes `qa-deferred`, and its comment names the deployed commit and the run (R6). A failed card gets a defect issue (R6). A card whose merge is not in the deployed commit stays `qa-deferred`, with one comment saying so. If `deployed` is on and no post-deploy run exists, QA says so on the deployment issue and asks the owner to start the test workflow. QA never starts a deploy or destroy workflow.
 5. **Summary and close.** QA posts one summary comment on the deployment issue: how many cards passed, failed and are still deferred, with the run links. The Scrum Master then closes the deployment issue.
 6. **The sprint review.** The deployment issue has the sprint's milestone, so it counts as an open issue of the sprint. R13 starts only after it is closed. The review's "Deployed and tested" part comes from QA's summary.
+7. **Release notes.** When the Scrum Master has closed the deployment issue, the Technical Writer (if the project has one) writes the release notes from the pull requests the issue lists. It opens them as a documentation pull request with `Refs #<deployment issue>`. The sprint review does not wait for them.
 
 *Why:* seven `qa-deferred` cards waited on a deploy with nothing to say when it had happened, and the owner had no card to find the deploy work. The deployment issue is the card. The `deployed` label is the signal. QA's commit check is the safety.
 
