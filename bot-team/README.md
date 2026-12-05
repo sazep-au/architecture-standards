@@ -8,7 +8,7 @@ Placeholders: `<product>` (short name, for example `acme`), `<Product>` (display
 
 ## 1. The team
 
-Eight bots per product. Each has its own workspace, memory and brief.
+Nine bots per product. Each has its own workspace, memory and brief.
 
 | Bot name | Display name | Job in one line | Role file |
 |---|---|---|---|
@@ -20,6 +20,7 @@ Eight bots per product. Each has its own workspace, memory and brief.
 | `<product>-ui-ux-designer` | `<Product> UI/UX Designer` | Designs the screens and opens design pull requests. | [roles/ui-ux-designer.md](roles/ui-ux-designer.md) |
 | `<product>-code-reviewer` | `<Product> Code Reviewer` | Reviews pull requests against the architecture standards. | [roles/code-reviewer.md](roles/code-reviewer.md) |
 | `<product>-qa-engineer` | `<Product> QA Engineer` | Owns the test plan and tests. Gives the PASS or BLOCKED verdict. | [roles/qa-engineer.md](roles/qa-engineer.md) |
+| `<product>-technical-writer` | `<Product> Technical Writer` | Owns the guides and the help articles, and keeps them true. | [roles/technical-writer.md](roles/technical-writer.md) |
 
 Name every bot `<product>-<role>`, as in the table. The bot id cannot be changed later. Renaming a bot changes only the name it shows, not its id, its workspace or its memory. (Chimbuk's engineer has the older id `chimbuk` for this reason.)
 
@@ -41,6 +42,7 @@ The full chain, with the label at every hand-off, is in **[handoffs.md](handoffs
 8. The pipeline must be green. The owner merges. The card moves to `Done`.
 9. When the last development card of the sprint has merged, the Scrum Master opens a `deployment` issue assigned to the owner. The owner deploys and adds `deployed`. QA then settles the deferred cards (rule R16).
 10. When the last issue of the sprint closes (the deployment issue is one of them), the Scrum Master opens a `sprint-review` issue. Each role comments once. The Scrum Master sums up. The owner replies `accepted`, and only then does the sprint close and the next one start (rule R13).
+11. After a feature merges, the Technical Writer updates the guides and the help articles that it changes, and tests each step it documents. It finds the merged pull requests itself. A card that changes only documentation carries `documentation` (rule R15).
 
 Bots cannot message each other, and nothing wakes a bot when a label is added. They check every hour. The Scrum Master also audits the labels every 20 minutes while a sprint is in progress. See `handoffs.md` for the rules that keep the chain from sticking.
 
@@ -72,6 +74,7 @@ Steps marked **you** need a person. A bot cannot do them.
    kirocrew agent create --name <product>-qa-engineer --display-name "<Product> QA Engineer"
    kirocrew agent create --name <product>-tech-lead --display-name "<Product> Tech Lead"
    kirocrew agent create --name <product>-ui-ux-designer --display-name "<Product> UI/UX Designer"
+   kirocrew agent create --name <product>-technical-writer --display-name "<Product> Technical Writer"
    ```
 7. Put the briefs in the product repo. Copy [common-rules.md](common-rules.md), [handoffs.md](handoffs.md) and the `roles/` folder to `docs/bot-team/`, replace the placeholders, and open a pull request. Merge it. The briefs then live in GitHub, not on one laptop. **Why this matters:** a bot's role is not stored in its agent spec (the spec stays empty). It lives in the bot's notes and chat. These files are the only durable copy.
 8. Start each bot with this message:
@@ -81,7 +84,7 @@ Steps marked **you** need a person. A bot cannot do them.
 
 ## 5. Acceptance check
 
-- [ ] Eight bots exist and each answers in its own thread.
+- [ ] Nine bots exist and each answers in its own thread.
 - [ ] The role files are merged into `docs/bot-team/` of the product repo.
 - [ ] All labels in section 3 exist, and the board has the three fields.
 - [ ] Closing an issue moves its card to Done.
