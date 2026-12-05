@@ -57,6 +57,7 @@ Sprint end: the Scrum Master opens `sprint-review`. Each role comments once. The
 | `sprint-review` | issue | Scrum Master | every role bot (one comment each), then the owner | Scrum Master closes the issue after the owner accepts (R13) |
 | `deployment` | issue | Scrum Master, when the sprint's last `development` card has merged (R16) | owner (deploys), engineer (deploy notes), QA (runs the deferred tests) | Scrum Master closes the issue after QA's summary |
 | `deployed` | issue | the owner only, after the deploy (R16) | QA engineer | nobody |
+| `documentation` | issue, PR | the technical writer on its own issues and pull requests; the groomer on a card that changes only documentation (R15); the owner, to ask for docs | technical writer | nobody |
 | `by:<role>` | issue, PR | the bot that opened it, on creation ("Who opened it" in common-rules.md) | everyone, to see who opened it | nobody |
 | `development-review` | PR | engineer | code reviewer | nobody |
 | `review-passed` | PR | code reviewer | owner | code reviewer, when a newer commit fails review |
@@ -152,6 +153,7 @@ The `sprint-announcement` stays open during the review, so the Scrum Master keep
 | UI/UX Designer | design gaps found during the build, and any `design-defect` still open |
 | Business Analyst | requirement gaps (`ba-clarification`) raised in the sprint, and which are still open |
 | Backlog Groomer | how many `sprint-planning` issues are `ready` for the next planned sprint |
+| Technical Writer | the documentation that shipped in the sprint, the pages now out of date, and the articles added |
 
 A role with nothing to report still comments: `Nothing to report.` If a role has not commented after one hour, the Scrum Master notes it in the summary and goes on.
 
@@ -169,7 +171,7 @@ The owner replies `accepted` (and names the next sprint, or says to wait). Only 
 
 | # | Problem | Whose label | What the Scrum Master does |
 |---|---|---|---|
-| 1 | An open card with none of `development`, `design`, `qa-ready` or a `qa-` result label, so nobody has been handed it | Scrum Master | Adds `development` or `design`, in order (R1, R4). If the kind of work is unclear, comments |
+| 1 | An open card with none of `development`, `design`, `documentation`, `qa-ready` or a `qa-` result label, so nobody has been handed it | Scrum Master | Adds `development` or `design`, in order (R1, R4). If the kind of work is unclear, comments |
 | 2 | A `development` or `design` card with neither `tech-review` nor `tech-review-completed` | Scrum Master | Adds `tech-review` (R1) |
 | 3 | A handed-off card that still has `sprint-planning` | Scrum Master | Removes `sprint-planning` |
 | 4 | A card with `development` whose open pull request is up | Engineer | Comments on the card |
@@ -192,6 +194,9 @@ The Scrum Master fixes only the labels it owns: it adds `development`, `design` 
 | Code only | Product code and its unit tests | No work-type label. The Scrum Master adds `development` at hand-off. The engineer adds `qa-ready` when its pull request is up. |
 | Test only | Only the QA-owned suites (`tests/*-api`, end-to-end). No product code. | `qa-ready`. **No** `development`. |
 | Code and test | Product code, and QA-owned suites | `development` and `qa-ready`. |
+| Docs only | Only documentation: guides, help articles, the README. No code and no test. | `documentation`. **No** `development`. The Technical Writer takes it. |
+
+A docs-only card about a feature depends on the feature's code card (`Depends on`), because the writer documents what has merged ("Boundaries" in the technical writer's role file).
 
 A label set early must not start work early. So both bots check the sprint before they start a card:
 - **In the active sprint:** the card's milestone is the milestone of the open `sprint-announcement`.

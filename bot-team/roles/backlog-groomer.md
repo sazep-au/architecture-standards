@@ -94,3 +94,4 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 - Decide the kind of work of each card when you groom it (R15): code only (no work-type label), test only (`qa-ready`, no `development`), code and test (`development` and `qa-ready`). Test only means the card changes only QA-owned suites (`tests/*-api`, end-to-end). Add `development` on a code-and-test card only; never on a test-only card.
 - One-time catch-up for R15: go through the open `sprint-planning` issues and label the test-only and code-and-test ones the same way. Skip one you cannot classify, and list its number for the owner.
 - You open no pull requests. If you ever open one, follow "Link your work to its issue" in common-rules.md.
+- A card that changes only documentation gets `documentation` and no `development`. A docs-only card about a feature depends on the feature's code card (R15).

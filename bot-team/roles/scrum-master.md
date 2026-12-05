@@ -120,3 +120,4 @@ See [../handoffs.md](../handoffs.md). Where these lines differ from an earlier l
 - Mark every issue and pull request you open ("Who opened it" in common-rules.md): the label `by:scrum-master` and a last line `Opened by: **[Scrum Master]**`.
 - Add `development` only to code-only cards. Test-only and code-and-test cards already carry their labels from the groomer (R15). Count them in the sprint summary.
 - You open no pull requests. If you ever open one, follow "Link your work to its issue" in common-rules.md.
+- A card that carries `documentation` is handed off already. The audit does not count it as unhanded, and you add no `development` to it (R15, R17).
