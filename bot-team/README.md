@@ -26,7 +26,7 @@ Name every bot `<product>-<role>`, as in the table. The bot id cannot be changed
 
 People: the **product owner (PO)** decides requirements and open questions. The **owner** (`<owner>`) approves sprints and bot-to-bot requests, and merges every pull request. They can be the same person.
 
-An architect bot also raised `architecture-review` issues on Chimbuk. It has no role file yet. Add it if the product needs one.
+An architect bot also raised `architecture-review` issues on Chimbuk. A release manager bot (release plans and the deploy order) and a content writer bot were added later. None of the three has a role file yet. Add one when the product needs the role, and ask the bot to write its own role card first (step 9 below).
 
 ## 2. How work flows
 
